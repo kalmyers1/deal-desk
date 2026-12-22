@@ -1,0 +1,146 @@
+[
+  {
+    "id": "start.date",
+    "value": "2027-01-01",
+    "unit": "date",
+    "description": "The game's first day.",
+    "decidedIn": "SPEC 4",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "start.cash",
+    "value": 750000,
+    "unit": "USD",
+    "description": "Player's starting cash.",
+    "decidedIn": "SPEC 5; D-014",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "start.monthlyOverhead",
+    "value": 3000,
+    "unit": "USD/month",
+    "description": "Player's monthly overhead in Stage 1, before hiring.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "hiring.monthlyOverheadAfterHire",
+    "value": 6000,
+    "unit": "USD/month",
+    "description": "Monthly overhead once the player chooses to hire. Hiring also adds attention capacity.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 5
+  },
+  {
+    "id": "fees.acquisitionFeeRate",
+    "value": 0.015,
+    "unit": "share of purchase price",
+    "description": "Fee paid to the player at closing, only on deals with outside investors. Disclosed, in sources and uses, paid before the waterfall.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 5
+  },
+  {
+    "id": "fees.assetManagementFeeRate",
+    "value": 0.015,
+    "unit": "share of invested equity per year",
+    "description": "Annual fee paid to the player, only on deals with outside investors. Disclosed, in deal cash flow, paid before the waterfall.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 5
+  },
+  {
+    "id": "fees.payOnOwnCashDeals",
+    "value": false,
+    "unit": "yes/no",
+    "description": "Never pay the player a fee on a deal funded only with his own cash.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 5
+  },
+  {
+    "id": "balance.runway.investedCash",
+    "value": 600000,
+    "unit": "USD",
+    "description": "Balance test: cash the test player puts into one typical deal.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "balance.runway.deadDealCostPerYear",
+    "value": 25000,
+    "unit": "USD/year",
+    "description": "Balance test: what the test player loses on dead deals each year.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "balance.runway.targetYears",
+    "value": 3,
+    "unit": "years",
+    "description": "Balance test: how long that player should last without a sale or refinance, approximately.",
+    "decidedIn": "D-014",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "dealMix.worksAtAsking",
+    "value": 0.15,
+    "unit": "share of pool",
+    "description": "Deals that meet a fair risk-adjusted return at asking price.",
+    "decidedIn": "SPEC 6",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "dealMix.worksWithChanges",
+    "value": 0.35,
+    "unit": "share of pool",
+    "description": "Deals that work only at a lower price or with the right plan or financing.",
+    "decidedIn": "SPEC 6",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "dealMix.pass",
+    "value": 0.5,
+    "unit": "share of pool",
+    "description": "Deals that should be passed on at any price the seller will accept.",
+    "decidedIn": "SPEC 6",
+    "activeFromPhase": 3
+  },
+  {
+    "id": "excelImport.irrToleranceBps",
+    "value": 25,
+    "unit": "basis points",
+    "description": "Excel check: largest IRR difference not reported.",
+    "decidedIn": "SPEC 10",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "excelImport.multipleTolerance",
+    "value": 0.02,
+    "unit": "x",
+    "description": "Excel check: largest equity multiple difference not reported.",
+    "decidedIn": "SPEC 10",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "excelImport.noiTolerance",
+    "value": 0.01,
+    "unit": "share of NOI",
+    "description": "Excel check: largest NOI difference not reported.",
+    "decidedIn": "SPEC 10",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "waterfall.default.preferredReturn",
+    "value": 0.08,
+    "unit": "per year",
+    "description": "Default preferred return, accruing monthly at the rate that equals 8.00% a year.",
+    "decidedIn": "SPEC 13; D-003",
+    "activeFromPhase": 1
+  },
+  {
+    "id": "waterfall.default.promote",
+    "value": 0.2,
+    "unit": "share of remaining cash",
+    "description": "Default promote to the GP after preferred return and return of capital.",
+    "decidedIn": "SPEC 13",
+    "activeFromPhase": 1
+  }
+]

@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+  --ink: #1c2126;
+  --muted: #5a646e;
+  --line: #d4d9de;
+  --paper: #f6f7f8;
+  --panel: #ffffff;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e9ec;
+    --muted: #9aa4ae;
+    --line: #2f373f;
+    --paper: #14181c;
+    --panel: #1b2026;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 32px 0 8px;
+}
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.notice {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  background: var(--panel);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+thead th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status {
+  color: var(--muted);
+  white-space: nowrap;
+}

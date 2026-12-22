@@ -1,0 +1,20 @@
+[
+  {
+    "id": "utah.tax.residential-exemption",
+    "measure": "Primary residential exemption",
+    "value": 45,
+    "unit": "percent",
+    "definition": "Share of market value exempt from property tax for primary residential property, so 55% is taxable. Rental homes and apartments qualify. Land qualifies up to one acre.",
+    "geography": "Utah",
+    "assetType": "multifamily",
+    "asOf": "Publication 27 as read on 2026-12-22",
+    "asOfPeriodEnd": null,
+    "retrievedOn": "2026-12-22",
+    "sourceName": "Utah State Tax Commission, Publication 27",
+    "sourceUrl": "https://tax.utah.gov/forms/forms-pubs/pub-27",
+    "status": "reported",
+    "low": null,
+    "high": null,
+    "notes": "Opened 2026-12-22 and confirmed in Publication 27. Stays 'reported' until checked against the statute. Whether a county application is needed for rental property is not stated there and is still to research."
+  }
+]

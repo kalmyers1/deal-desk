@@ -1,0 +1,32 @@
+[
+  {
+    "id": "friends-and-family",
+    "name": "Friends and family",
+    "firstCareerStage": 1,
+    "specSection": "13"
+  },
+  {
+    "id": "accredited-individual",
+    "name": "Accredited individuals",
+    "firstCareerStage": 2,
+    "specSection": "13"
+  },
+  {
+    "id": "family-office",
+    "name": "Family office",
+    "firstCareerStage": null,
+    "specSection": "13"
+  },
+  {
+    "id": "institutional-jv",
+    "name": "Institutional joint venture partner",
+    "firstCareerStage": 3,
+    "specSection": "13"
+  },
+  {
+    "id": "fund-investor",
+    "name": "Fund investors",
+    "firstCareerStage": 4,
+    "specSection": "13"
+  }
+]

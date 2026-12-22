@@ -1,0 +1,82 @@
+[
+  {
+    "id": "downtown-cbd",
+    "name": "Downtown/CBD",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "granary-ballpark",
+    "name": "Granary and Ballpark",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "sugar-house",
+    "name": "Sugar House",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "university",
+    "name": "University",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "airport-nwq",
+    "name": "Airport/Northwest Quadrant",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "north-temple",
+    "name": "North Temple corridor",
+    "jurisdiction": "Salt Lake City",
+    "developmentAllowed": true,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports."
+  },
+  {
+    "id": "west-valley-city",
+    "name": "West Valley City",
+    "jurisdiction": "West Valley City",
+    "developmentAllowed": false,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports. Has its own zoning code, so no development sites until that code is researched."
+  },
+  {
+    "id": "murray-midvale",
+    "name": "Murray/Midvale",
+    "jurisdiction": "Murray and Midvale",
+    "developmentAllowed": false,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports. Has its own zoning code, so no development sites until that code is researched."
+  },
+  {
+    "id": "sandy-south-jordan",
+    "name": "Sandy/South Jordan",
+    "jurisdiction": "Sandy and South Jordan",
+    "developmentAllowed": false,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports. Has its own zoning code, so no development sites until that code is researched."
+  },
+  {
+    "id": "draper-lehi",
+    "name": "Draper/Lehi (Silicon Slopes)",
+    "jurisdiction": "Draper and Lehi",
+    "developmentAllowed": false,
+    "status": "assumed",
+    "notes": "Name taken from SPEC section 6. Boundaries and character not yet checked against market reports. Has its own zoning code, so no development sites until that code is researched."
+  }
+]

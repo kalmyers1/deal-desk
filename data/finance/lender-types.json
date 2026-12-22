@@ -1,0 +1,58 @@
+[
+  {
+    "id": "local-bank",
+    "name": "Local bank",
+    "typicalFit": "Small deals, relationships",
+    "character": "Often recourse, shorter terms, wants deposits",
+    "firstCareerStage": 1,
+    "specSection": "12"
+  },
+  {
+    "id": "life-company",
+    "name": "Life company",
+    "typicalFit": "Low-risk stabilized assets",
+    "character": "Low leverage, good rate, selective",
+    "firstCareerStage": null,
+    "specSection": "12"
+  },
+  {
+    "id": "cmbs",
+    "name": "CMBS",
+    "typicalFit": "Stabilized, all four types",
+    "character": "Usually non-recourse with carve-outs, rigid servicing, defeasance or yield maintenance",
+    "firstCareerStage": 2,
+    "specSection": "12"
+  },
+  {
+    "id": "agency",
+    "name": "Agency",
+    "typicalFit": "Stabilized multifamily only",
+    "character": "Strong terms, reserves and occupancy tests",
+    "firstCareerStage": 2,
+    "specSection": "12"
+  },
+  {
+    "id": "debt-fund",
+    "name": "Debt fund",
+    "typicalFit": "Transitional assets",
+    "character": "Higher leverage and cost, floating rate, extension tests",
+    "firstCareerStage": 3,
+    "specSection": "12"
+  },
+  {
+    "id": "construction-lender",
+    "name": "Construction lender",
+    "typicalFit": "Development",
+    "character": "Draws, completion guaranty, interest reserve",
+    "firstCareerStage": 3,
+    "specSection": "12"
+  },
+  {
+    "id": "seller-financing",
+    "name": "Seller financing",
+    "typicalFit": "Situational",
+    "character": "Negotiable",
+    "firstCareerStage": null,
+    "specSection": "12"
+  }
+]
