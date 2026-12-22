@@ -19,7 +19,7 @@ New cases N1 to N10 (38 values) also pass, but **await Kal's check of their deri
 
 What Phase 1 contains: `src/engine` (money, day count, loans, sizing, IRR and NPV, deal projection, waterfall, lease arithmetic, the four-asset lease model, multifamily income, valuation and property tax, development measures, underwriting and sensitivity tables), `src/schema/underwriting.ts`, and the test page.
 
-Three real bugs were found by the property tests and fixed in the engine, none touching an expected value: loan payments lost precision at near-zero rates; waterfall totals netted a same-period contribution against a distribution; IRR search could overflow on long monthly series.
+Two bugs were found by the property tests and fixed in the engine, neither touching an expected value: loan payments lost precision at near-zero rates, and waterfall totals netted a same-period contribution against a distribution.
 
 Not in Phase 1 by decision D-001: industrial, retail and office property models (Phase 4). The save-and-replay property test needs the game layer and is added in Phase 2.
 
