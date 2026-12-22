@@ -181,3 +181,5 @@ Fixed in Phase 2:
 
 Left for Phase 3 tuning: loss to lease is fixed for ever in the truth; the seller grants all of a supported finding; selling costs of 3% are assumed and may be low for a small building.
 
+Research for this arrived on December 22, 2026 and is **not applied**: long-run rent growth 2.5% a year (range 2.0 to 3.0%), vacancy 5.5%, expense growth 3.5% (a judgment), reached by year 3. Sources and dates are in the research document, section "Long-run rent growth and the return to it". Applying it changes fair value, the asking price and the seller's minimum, so it changes the deal Kal is about to play. It waits for his approval of the figures and of the path's shape.
+
