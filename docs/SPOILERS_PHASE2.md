@@ -77,3 +77,6 @@ At $1,100,000 with a $560,000 loan and a 5-year plan, a correct model forecasts 
 ## A design question for Kal, after he has played
 
 At the asking price and the quoted loan, borrowing lowers the return, and at any price the seller will take the levered return is poor. That is intended. It means the first deal's honest answer may be "pass" or "buy with little or no debt". Is that the first lesson you want, or should the first deal be one where a careful player can make leverage work?
+
+The advisor's Phase 2 review (`docs/reviews/phase2-review-SPOILERS.md`, section 2) argues the cause is the "expected" market: 1% rent growth and 4% expense growth held flat for eight years, so NOI shrinks every year and fair value earns about 3.4% unlevered, below the 5-year Treasury in the same data. Its view, which I share: a first deal whose only right answer is to walk away teaches discipline but gives you little to judge the game by. The fix needs a long-run growth figure you approve (D-023).
+

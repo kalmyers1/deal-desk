@@ -166,3 +166,18 @@ It recommends six changes to D-017. **None is applied.** Each changes a finance 
 Test gaps it named, also open: N1 never returns capital mid-stream; N7 has no renovation; N10's second co-tenancy remedy cannot catch a bug in the total and needs a "lesser of" cap; N10's first remedy needs a breakpoint choice on the lease; N8 caps all recoverable expenses where real caps cover controllable ones only. One further note of its bears on the Phase 2 deal and is in the spoiler file.
 
 One more item from the same review applies to Phase 2: the loan ledger uses the unrounded monthly payment and rounds each posting to the cent. A real loan pays a payment rounded to the cent. The difference is a few cents over the loan and the ledger still reconciles exactly, but it should be changed before real loan documents are compared with the ledger.
+
+### D-023 Advisor's Phase 2 review: what was fixed and what waits for Kal (Build)
+Full text, with hidden facts: `docs/reviews/phase2-review-SPOILERS.md`. The advisor is also Claude and wrote the spec, so this is a second look, not an independent one. It confirmed that the bridge sums exactly, that the market step holds only the market, and the year 1 cash flow by hand.
+
+Fixed in Phase 2:
+1. **The post-mortem now separates the player's market view from the property.** The bridge has five lines: underwriting; the deal actually closed and held; your market view against the evidence (your rent growth, vacancy, expense growth and exit cap rate replaced by the research figures you were given); property and execution; market. A market view worth more than 1 point of return on the hopeful side is named in the verdict and gets its own lesson. This restores what D-008 promised. The 1 point threshold is a design value.
+2. **The bank's appraisal fee is a financing cost.** It moved from the unlevered time-0 outflow to the levered one, with the loan fee.
+3. **A property tax forecast more than 25% above the actual is called "overstated", not "priced".**
+4. The Portfolio screen says the per-unit reserve covers routine replacements only.
+5. The balance report has a sensitivity table. The seed spread is no longer presented as a range of outcomes.
+
+**Not fixed: needs Kal, because it is a market figure.** The "neutral" market, used for fair value and for judging the player's market view, holds this year's research figures flat for eight years. The advisor's objection, which I think is right: a market does not price on one weak year lasting for ever, so this biases both the deal's value and the judgment of any player who assumes a recovery. The fix is a sourced long-run rent growth and expense growth, with the neutral path moving from today's figure to the long-run one over two or three years; fair value, asking price and the seller's minimum then recompute, since all are derived. Until then the bridge states that holding today's figures flat is itself an unapproved assumption.
+
+Left for Phase 3 tuning: loss to lease is fixed for ever in the truth; the seller grants all of a supported finding; selling costs of 3% are assumed and may be low for a small building.
+

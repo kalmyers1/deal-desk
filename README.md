@@ -18,7 +18,7 @@ Play: start a new game, open the deal from the Map, and work through the Deal De
 ## Check it
 
 ```
-npm run check     # types, layer rules, 245 tests
+npm run check     # types, layer rules, 248 tests
 npm run e2e       # plays the whole deal in Chrome (needs Chrome and LibreOffice)
 ```
 

@@ -54,7 +54,7 @@ export function PortfolioPage({ game, view }: { game: GameApi; view: GameView })
           </div>
         )}
       </Panel>
-      <Panel title="Monthly statements" note="Actual results, from the ledger. NOI excludes loan payments and capital spending.">
+      <Panel title="Monthly statements" note="Actual results, from the ledger. NOI excludes loan payments and capital spending. The yearly reserve per unit is treated as spent on routine replacements; larger items such as building systems are charged on top of it.">
         {rows.length === 0 ? (
           <p className="note">Operations start {owned.firstMonth}. The first month's results post a month later.</p>
         ) : (
