@@ -50,4 +50,5 @@ tests/       Vitest tests.
 - **One engine.** Underwriting, Excel checking, actual results and post-mortems call the same functions. Never write a second version of a calculation, least of all in a screen.
 - **Deterministic.** Same seed and same actions give the same world. Use the named streams in `src/sim/rng.ts`. `Date` and `Math.random` are lint errors outside `src/ui`.
 - **Cash ledger.** Every dollar that moves is a dated ledger entry. Balances are computed from it. Sources equal uses at every closing.
-- **Golden tests** (SPEC section 17) are written before the code they test and their expected values are never edited to pass.
+- **Golden tests** (SPEC section 17) are written before the code they test and their expected values are never edited to pass. They live in `src/engine/selfcheck/goldenCases.ts`. New cases go in `newCases.ts` with a hand derivation and await Kal's check (D-009).
+- **Every IRR carries its timing** (annual or monthly) and is never displayed without it (D-002, D-016).

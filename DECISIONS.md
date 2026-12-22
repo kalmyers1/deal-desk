@@ -88,3 +88,35 @@ Versions and licences were read from the npm registry on December 22, 2026.
 Chosen but not installed until the phase that uses them (re-check versions then): `idb` for IndexedDB, ExcelJS behind the project's own adapter (its last release was October 2023; SheetJS on npm is stuck at a March 2022 version with a known vulnerability), MapLibre GL with OpenFreeMap tiles (no key, no uptime guarantee), Playwright.
 
 `src/schema` was added to the spec's folder list as a home for the data file formats. It imports nothing, and the engine may not import it.
+
+## Phase 1
+
+### D-016 Conditions on Phase 1 (Kal, December 22, 2026)
+Kal approved four conditions on the Phase 1 work:
+1. **The lease model is designed for all four asset types now**, so Phase 4 does not force a rebuild. One `Lease` record has four parts: rent, expense structure (gross, NNN with optional caps, base-year stop), percentage rent, and co-tenancy. See `docs/LEASE_DESIGN.md`. G7 and G8 stay in Phase 1, and test N9 proves the general model reproduces both.
+2. **Timing is a required field** on every underwriting submission, with no default. The player's Excel is checked on the timing it declares. Actual results run monthly. Post-mortems compare both sides on the same timing. **Every IRR is labelled with its timing wherever it appears**: the engine returns IRRs with their timing attached.
+3. **The preferred return is an 8% effective annual IRR hurdle**, with a monthly rate of 1.08^(1/12) - 1. G5 passes unchanged. Test N1 is the new case with monthly distributions, with its math.
+4. **G14's $17,550,000 is labelled "taxes held at the $20M assessment."** Tests N2 and N3 add the consistent version for apartments ($17,774,413 at a 0.605% effective rate) and commercial property ($17,929,577 at 1.10%). The $57,000 management fee stays fixed in both.
+
+Each approved phase is committed and tagged (`phase-0`, `phase-1`, ...). No keys or passwords are ever committed.
+
+### D-017 Conventions chosen in Phase 1 (Build)
+Real practice varies on each of these. The choice is stated here and on screen.
+- **Multifamily deductions.** Loss to lease, vacancy, concessions and bad debt are each a share of gross potential rent.
+- **Market rent given is the year 1 rent.** Growth entry k is the increase from year k to year k + 1.
+- **Property tax is entered year by year**, because reassessment after purchase is the player's judgment.
+- **Renovations.** A renovated unit is empty for its downtime, then earns market rent plus a premium that grows with market rent. Cost falls in the month work starts.
+- **Year 1 cash-on-cash** = year 1 cash flow after debt service and capital items / equity at closing.
+- **Equity multiple** = all cash received / all cash paid in.
+- **Breakeven occupancy** = (year 1 operating expenses + debt service) / year 1 potential gross income.
+- **Stabilized yield on cost** = NOI in the year the player names as stabilized / (price + closing costs + loan fees + renovation cost to that year).
+- **Recoveries and percentage rent** are annual calculations spread evenly over the months a lease is in place. Estimates and reconciliations are not modelled.
+- **Loans.** The level payment is always computed on 30/360. On actual/360 the same payment is made and interest accrues on actual days, so less principal is repaid (test N5). Underwriting uses 30/360; actual/360 applies to real loans in the game, which have calendar dates.
+- **Sensitivity tables.** Each cell reruns the whole underwriting. In the price against interest rate table the loan keeps the same share of price.
+- **IRR.** Returned as a labelled result: one rate, none (with the reason), or several (all listed). A missing IRR is never shown as a number.
+- **Waterfall with further promote tiers** is supported: a tier ends when cash paid to equity amounts to that tier's IRR on contributed capital. Only the default single-tier structure has a golden test. A multi-tier case needs Kal's check before Phase 5 uses it.
+
+`src/schema` may import the engine's types (and nothing else), so that the submission schema can be proved identical to the engine's input type at build time.
+
+### D-018 Phase 2 may start on unapproved figures (Kal, December 22, 2026)
+Kal: "Keep building, phase 2 can start with the research figures marked not yet approved." The researched loan, market and expense figures are loaded with an approval flag set to "not yet approved", shown that way wherever the game displays them, and kept in data files so they are easy to swap. Work stops at the end of Phase 2.

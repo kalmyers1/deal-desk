@@ -1,4 +1,6 @@
-/** Phase 0 start screen. Every area is labelled honestly: nothing here pretends to work. */
+/** Start screen and the Phase 1 engine test page. Every area is labelled honestly: nothing here pretends to work. */
+import { useState } from "react";
+import { TestPage } from "./TestPage";
 
 const AREAS = [
   { name: "Map", purpose: "Find listed deals, comps and development sites.", phase: 2 },
@@ -11,12 +13,29 @@ const AREAS = [
 ] as const;
 
 export function App() {
+  const [page, setPage] = useState<"start" | "engine">("start");
   return (
     <main className="shell">
       <header>
         <h1>Deal Desk</h1>
         <p className="tagline">A real estate deal simulation set in Salt Lake City.</p>
+        <nav aria-label="Pages">
+          <button type="button" aria-current={page === "start"} onClick={() => setPage("start")}>
+            Start
+          </button>
+          <button type="button" aria-current={page === "engine"} onClick={() => setPage("engine")}>
+            Engine test page
+          </button>
+        </nav>
       </header>
+      {page === "engine" ? <TestPage /> : <StartPage />}
+    </main>
+  );
+}
+
+function StartPage() {
+  return (
+    <>
 
       <section className="notice" aria-label="Fiction notice">
         <strong>This is a game, not an investment tool.</strong> Every property, person and company in it is
@@ -26,8 +45,8 @@ export function App() {
       <section aria-label="Build status">
         <h2>Build status</h2>
         <p>
-          Phase 0 (foundation) is in place: the project starts, tests itself, and holds its data rules. There is no
-          financial model and no game yet. The financial engine is Phase 1.
+          Phase 1 (financial engine) is built. Open the engine test page to enter inputs and check results against
+          Excel. There is no game yet.
         </p>
       </section>
 
@@ -52,6 +71,6 @@ export function App() {
           </tbody>
         </table>
       </section>
-    </main>
+    </>
   );
 }

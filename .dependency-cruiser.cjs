@@ -1,7 +1,7 @@
 // Layer rules from SPEC.md section 3. A violation fails `npm run lint`
 // and the layers test.
 //
-//   schema  -> (nothing)
+//   schema  -> engine (types only)
 //   engine  -> (nothing but itself)
 //   sim     -> engine, schema
 //   game    -> sim, engine, schema
@@ -20,7 +20,7 @@ module.exports = {
       name: "schema-is-a-leaf",
       severity: "error",
       from: { path: "^src/schema" },
-      to: { path: "^src/(engine|sim|game|excel|ui)" },
+      to: { path: "^src/(sim|game|excel|ui)" },
     },
     {
       name: "sim-does-not-look-up",

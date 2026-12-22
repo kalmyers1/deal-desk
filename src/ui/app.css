@@ -24,7 +24,7 @@ body {
   color: var(--ink);
 }
 .shell {
-  max-width: 860px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 40px 24px 64px;
 }
@@ -76,4 +76,85 @@ tbody th {
 .status {
   color: var(--muted);
   white-space: nowrap;
+}
+nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button[aria-current="true"] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.note {
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+h3 {
+  font-size: 16px;
+  margin: 28px 0 4px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+.fields {
+  display: grid;
+  gap: 6px;
+}
+.fields label {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 8px;
+  align-items: center;
+}
+.fields label:has(input[value*=","]) {
+  grid-template-columns: 1fr;
+}
+input {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  text-align: right;
+  min-width: 0;
+}
+.results th {
+  font-weight: 400;
+  white-space: normal;
+}
+.error,
+.fail {
+  font-weight: 700;
+}
+.fail::before {
+  content: "\2716  ";
+}
+.pass::before {
+  content: "\2713  ";
+}
+.checks {
+  font-size: 13px;
 }
