@@ -11,7 +11,7 @@
 | Done when | Result |
 |---|---|
 | The player can finish it with the Excel route | Yes. `npm run e2e` plays the whole deal in Chrome: downloads the workbook from the page, fills the Submission sheet outside the game, re-saves it with LibreOffice, imports it through the file picker, and plays on to the post-mortem. Ending cash equals the scripted game's to the dollar. |
-| Both traps are discoverable | Yes. Each has two clues in documents the player receives before offering and one report or call that confirms it. Tests prove the clues are in those documents. A third clue is a false alarm that a report clears. |
+| Both traps are discoverable | Yes. Each has clues in documents the player receives before offering and a report or call that confirms it. Tests prove the clues are in those documents. |
 | The ledger reconciles | Yes. Cash equals the sum of ledger entries to the cent at every step; sources equal uses at closing; each month's ledger postings equal the simulation's month. |
 | Is it interesting? | **Kal's call.** The spec says to ask before building more. |
 
@@ -29,7 +29,7 @@ Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the 
 - **The market after purchase is a stand-in**, so the "market" step of the post-mortem is driven by a simple yearly random path, and luck can be large against a small deal.
 - **One deal has one right answer.** After one play-through the traps are known. Replay value arrives with the generator in Phase 3.
 - **The committee's questions are built from templates**, picked from the player's numbers. A thin answer gets one follow-up; the answers are not graded.
-- **At the asking price and the quoted loan, borrowing lowers the return.** That is intended (D-021), but it means the "typical" Stage 1 deal loses money on the loan unless the player negotiates. Kal should decide whether that is the first lesson he wants.
+- **One design question about what the first deal teaches** is at the end of the spoiler file, for Kal after he has played.
 - **The required-return table (D-007) is still unapproved**, so the post-mortem never says whether a return was high enough, only how it compared with the forecast.
 - The advisor's six recommended changes to Phase 1 conventions are deferred for Kal (D-022).
 

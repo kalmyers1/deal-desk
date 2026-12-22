@@ -150,12 +150,7 @@ Engine change: `MultifamilyInputs` gained `capitalItems` (a dated one-time cost)
 Data records gained a required `approval` field (`approved` or `not-yet-approved`). Every record is `not-yet-approved` today.
 
 ### D-021 Advice taken from the advisor thread on Phase 2 (Build; the advisor is also Claude and wrote the spec, so this is not an independent check)
-- Negative leverage is the deal's main lesson, so the bank quote, the results screen, the committee and the post-mortem all show it.
-- The tax trap is narrow: the assessed value sits well below the price, and a call to the assessor explains the method without promising a number.
-- The non-paying unit is a one-time cost, not a permanent loss of income. The trailing 12 months shows a management fee line.
-- The bank's quote says "the lesser of", and the bank sizes on its own reading of the seller's statements.
-- A price-reduction step exists and is granted only on a finding in a report the player holds.
-- Excel import reads by key and names the cell.
+The advice concerns what the deal hides and teaches, so its detail is in `docs/SPOILERS_PHASE2.md`. Not spoilers: Excel import reads by key and names the cell; the bank's quote states exactly how the loan amount is set; a price reduction is granted only on a finding in a report the player holds; counters never reveal the seller's limit; running out of cash has a real, shown consequence.
 
 ### D-022 Advisor's Phase 1 review: recommendations deferred for Kal (Build)
 The advisor recomputed N1 to N10 (38 values) and agrees with all of them. That satisfies neither D-009 nor independence: Kal's check is still owed. Full text: `docs/reviews/phase1-review.md`.
@@ -168,6 +163,6 @@ It recommends six changes to D-017. **None is applied.** Each changes a finance 
 5. Price against interest rate table: the loan stays at the same share of price even where the DSCR test would fail, and tax and closing costs do not move with price.
 6. DSCR and debt yield use NOI before reserves; lenders size after reserves. Label which is shown, or show both. (The Phase 2 screen labels it.)
 
-Test gaps it named, also open: N1 never returns capital mid-stream; N7 has no renovation; N10's second co-tenancy remedy cannot catch a bug in the total and needs a "lesser of" cap; N10's first remedy needs a breakpoint choice on the lease; N8 caps all recoverable expenses where real caps cover controllable ones only. It also notes, unverified, that a Utah sale may not mechanically reset the assessment, since assessors revalue yearly at market value. The Phase 2 tax clue is written to be true either way: the assessed value is below the price and the assessor describes yearly revaluation.
+Test gaps it named, also open: N1 never returns capital mid-stream; N7 has no renovation; N10's second co-tenancy remedy cannot catch a bug in the total and needs a "lesser of" cap; N10's first remedy needs a breakpoint choice on the lease; N8 caps all recoverable expenses where real caps cover controllable ones only. One further note of its bears on the Phase 2 deal and is in the spoiler file.
 
 One more item from the same review applies to Phase 2: the loan ledger uses the unrounded monthly payment and rounds each posting to the cent. A real loan pays a payment rounded to the cent. The difference is a few cents over the loan and the ledger still reconciles exactly, but it should be changed before real loan documents are compared with the ledger.

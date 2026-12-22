@@ -65,3 +65,15 @@ The bank lends at 7.25% on a 25-year schedule, which costs about 8.67% of the lo
 ## What a good outcome looks like
 
 At $1,100,000 with a $560,000 loan and a 5-year plan, a correct model forecasts about 3.4% unlevered and about -0.6% levered. The honest conclusions are to bid lower, borrow less, or pass. The game does not stop the player from buying.
+
+## Design advice from the advisor thread (moved here from DECISIONS.md D-021)
+
+- Negative leverage is the deal's main lesson, so the bank quote, the results screen, the committee and the post-mortem all show it.
+- The tax trap is narrow: the assessed value sits well below the price, and a call to the assessor explains the method without promising a number.
+- The non-paying unit is a one-time cost, not a permanent loss of income. The trailing 12 months shows a management fee line.
+- The bank's quote says "the lesser of", and the bank sizes on its own reading of the seller's statements.
+- Unverified note from the advisor's Phase 1 review: a Utah sale may not mechanically reset the assessment, since assessors revalue yearly at market value. The tax clue is written to be true either way.
+
+## A design question for Kal, after he has played
+
+At the asking price and the quoted loan, borrowing lowers the return, and at any price the seller will take the levered return is poor. That is intended. It means the first deal's honest answer may be "pass" or "buy with little or no debt". Is that the first lesson you want, or should the first deal be one where a careful player can make leverage work?
