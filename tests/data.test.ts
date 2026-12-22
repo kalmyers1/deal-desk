@@ -15,6 +15,7 @@ import zoning from "../data/cities/slc/zoning.json";
 import investorTypes from "../data/finance/investor-types.json";
 import lenderTypes from "../data/finance/lender-types.json";
 import tuning from "../data/tuning/tuning.json";
+import { allRecords } from "../src/schema/figures";
 
 const recordFiles = { benchmarks, zoning, taxes };
 
@@ -91,5 +92,23 @@ describe("the data record format itself", () => {
     expect(dataRecordSchema.safeParse({ ...good, unit: "USD/SF" }).success).toBe(false);
     expect(dataRecordSchema.safeParse({ ...good, grade: "A" }).success).toBe(false);
     expect(dataRecordSchema.safeParse({ ...good, definition: "" }).success).toBe(false);
+  });
+
+  it("every record the game uses matches the format, has a unique id, and none is approved yet", () => {
+    const records = allRecords().flatMap((g) => g.records);
+    expect(records.length).toBeGreaterThan(40);
+    for (const r of records) {
+      const result = dataRecordSchema.safeParse(r);
+      expect(result.success ? [] : result.error.issues).toEqual([]);
+    }
+    expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
+    expect(records.filter((r) => r.approval === "approved")).toEqual([]);
+  });
+
+  it("a record without a source is marked assumed, and an assumed record claims no source", () => {
+    for (const r of allRecords().flatMap((g) => g.records)) {
+      if (!r.sourceUrl) expect(r.status, r.id).toBe("assumed");
+      if (r.status === "assumed") expect(r.sourceUrl ?? null, r.id).toBeNull();
+    }
   });
 });

@@ -83,6 +83,7 @@ const n7 = () =>
       managementFeeRate: 0.04,
       reservesPerUnitYear: 300,
       renovations: [],
+      capitalItems: [],
     },
     24,
   );

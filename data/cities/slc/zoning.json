@@ -15,7 +15,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu-3.max-height",
@@ -33,7 +34,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Up to 40 ft with design review."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Up to 40 ft with design review.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu-5.max-height",
@@ -51,7 +53,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu-6.max-height",
@@ -69,7 +72,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu-8.max-height",
@@ -87,7 +91,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Design review above 75 ft."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Design review above 75 ft.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu-11.max-height",
@@ -105,7 +110,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Design review above 85 ft. 150 ft in listed areas."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Design review above 85 ft. 150 ft in listed areas.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu.min-open-space",
@@ -123,7 +129,8 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Exceptions exist."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Exceptions exist.",
+    "approval": "not-yet-approved"
   },
   {
     "id": "slc.zoning.mu.ground-floor-active-use",
@@ -141,6 +148,7 @@
     "status": "reported",
     "low": null,
     "high": null,
-    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Exceptions exist."
+    "notes": "Opened 2026-12-22: matches the city's MU Zone Information Sheets, version 6, dated 2025-07-09. The sheet is a condensed summary. Stays 'reported' until checked against the current city code and later amendments. Exceptions exist.",
+    "approval": "not-yet-approved"
   }
 ]

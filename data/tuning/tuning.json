@@ -142,5 +142,189 @@
     "description": "Default promote to the GP after preferred return and return of capital.",
     "decidedIn": "SPEC 13",
     "activeFromPhase": 1
+  },
+  {
+    "id": "market.simple.rentGrowthVolatility",
+    "value": 0.015,
+    "unit": "share per year",
+    "description": "Phase 2 stand-in market: standard deviation of yearly rent growth around the neutral forecast. Replaced by the market model in Phase 3.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "market.simple.vacancyVolatility",
+    "value": 0.01,
+    "unit": "share per year",
+    "description": "Phase 2 stand-in market: standard deviation of the yearly change in vacancy.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "market.simple.expenseGrowthVolatility",
+    "value": 0.01,
+    "unit": "share per year",
+    "description": "Phase 2 stand-in market: standard deviation of yearly expense growth.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "market.simple.capRateVolatility",
+    "value": 0.0025,
+    "unit": "share per year",
+    "description": "Phase 2 stand-in market: standard deviation of the yearly change in the market cap rate.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.maxRounds",
+    "value": 3,
+    "unit": "count",
+    "description": "Offers the seller will answer before moving on.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.counterBand",
+    "value": 0.07,
+    "unit": "share",
+    "description": "The seller counters an offer within this share below its acceptance price, and declines anything lower.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.counterStep1",
+    "value": 0.6,
+    "unit": "share",
+    "description": "Round 1 counter: this share of the way from the acceptance price up to asking.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.counterStep2",
+    "value": 0.35,
+    "unit": "share",
+    "description": "Round 2 counter.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.counterStep3",
+    "value": 0.15,
+    "unit": "share",
+    "description": "Round 3 counter.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "offer.minEarnestMoneyShare",
+    "value": 0.01,
+    "unit": "share of price",
+    "description": "Smallest deposit the seller will take.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "contract.extensionDays",
+    "value": 15,
+    "unit": "days",
+    "description": "Length of the one due diligence extension the seller grants.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "sale.daysToClose",
+    "value": 60,
+    "unit": "days",
+    "description": "Days from deciding to sell to the sale closing.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "sale.forcedSaleDiscount",
+    "value": 0.05,
+    "unit": "share of price",
+    "description": "Price cut on a forced sale: at loan maturity or when the player is out of cash.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "sale.earliestMonth",
+    "value": 12,
+    "unit": "months",
+    "description": "Earliest month of ownership at which the sale can close in Phase 2.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "loan.dayCount",
+    "value": "30/360",
+    "unit": "convention",
+    "description": "Phase 2 bank loan accrues on 30/360, so the player can model it exactly (advisor review item 1).",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.financingContingency",
+    "value": 0.01,
+    "unit": "share of price",
+    "description": "How much more this seller wants for an offer that depends on a loan.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.longDiligencePer15Days",
+    "value": 0.005,
+    "unit": "share of price",
+    "description": "How much more this seller wants for each 15 days of due diligence beyond 30.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.asIs",
+    "value": -0.005,
+    "unit": "share of price",
+    "description": "How much less this seller accepts for an as-is offer.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.strongDeposit",
+    "value": -0.005,
+    "unit": "share of price",
+    "description": "How much less this seller accepts when earnest money is 3% of price or more.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.fastClose",
+    "value": -0.005,
+    "unit": "share of price",
+    "description": "How much less this seller accepts for a closing within 45 days.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "seller.terms.slowClose",
+    "value": 0.005,
+    "unit": "share of price",
+    "description": "How much more this seller wants for a closing later than 75 days.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "committee.minQuestions",
+    "value": 3,
+    "unit": "count",
+    "description": "Fewest questions the investment committee asks.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
+  },
+  {
+    "id": "committee.maxQuestions",
+    "value": 5,
+    "unit": "count",
+    "description": "Most questions the investment committee asks.",
+    "decidedIn": "D-020 (Phase 2 design value, assumed)",
+    "activeFromPhase": 2
   }
 ]

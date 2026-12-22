@@ -49,6 +49,20 @@ module.exports = {
       to: { path: "^src/sim" },
     },
     {
+      name: "screens-use-the-game-through-its-front-door",
+      comment: "Screens and the Excel layer may import only src/game/index.ts, so they can reach view() and act() and nothing that holds state or truth.",
+      severity: "error",
+      from: { path: "^src/(ui|excel)" },
+      to: { path: "^src/game/", pathNot: "^src/game/index\\.ts$" },
+    },
+    {
+      name: "deal-truth-is-read-by-the-simulation-only",
+      comment: "The deal files hold hidden facts. Only the simulation may read them.",
+      severity: "error",
+      from: { pathNot: "^src/sim" },
+      to: { path: "^data/deals" },
+    },
+    {
       name: "no-circular",
       severity: "error",
       from: {},

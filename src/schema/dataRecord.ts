@@ -19,6 +19,10 @@ export const UNITS = [
   "USD/SF/month",
   "USD/SF/year",
   "USD/month",
+  "USD/unit/year",
+  "ratio",
+  "years",
+  "days",
   "ft",
   "acres",
   "count",
@@ -48,6 +52,11 @@ export const dataRecordSchema = z
     low: z.number().finite().nullable(),
     high: z.number().finite().nullable(),
     notes: z.string(),
+    /**
+     * Whether the owner of the project has approved the figure for use in the game
+     * (gate set 2026-12-22). Screens must label anything not yet approved.
+     */
+    approval: z.enum(["approved", "not-yet-approved"]),
   })
   .strict()
   .superRefine((record, ctx) => {

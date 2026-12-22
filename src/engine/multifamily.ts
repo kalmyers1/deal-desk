@@ -26,6 +26,7 @@
  *    from year k to year k + 1, applied at the start of the year.
  *  - Property tax is entered year by year, because the reassessment after
  *    purchase is the player's judgment (SPEC section 15).
+ *  - One-time capital items are entered in the dollars expected to be paid, in the month paid.
  *  - A renovated unit is empty for its downtime, then earns market rent plus
  *    a premium that grows with market rent. The cost falls in the month work starts.
  */
@@ -65,6 +66,12 @@ export interface RenovationProgram {
   readonly monthlyPremium: number;
 }
 
+export interface CapitalItem {
+  /** Month the money is spent, counted from 0. Items after the projection ends are ignored. */
+  readonly month: number;
+  readonly amount: number;
+  readonly label: string;
+}
 export interface MultifamilyInputs {
   readonly unitTypes: readonly UnitType[];
   readonly marketRentGrowth: ByYear;
@@ -86,6 +93,8 @@ export interface MultifamilyInputs {
   /** Capital reserve per unit per year, below NOI. Grows with expense growth. */
   readonly reservesPerUnitYear: number;
   readonly renovations: readonly RenovationProgram[];
+  /** One-time capital spending below NOI, such as a roof or water heaters. Not grown: enter the amount expected to be paid. */
+  readonly capitalItems: readonly CapitalItem[];
 }
 
 export interface MultifamilyMonth {
@@ -106,7 +115,8 @@ export interface MultifamilyMonth {
   readonly noi: number;
   readonly reserves: number;
   readonly renovationCost: number;
-  /** Reserves plus renovation cost. */
+  readonly oneTimeCapital: number;
+  /** Reserves plus renovation cost plus one-time capital items. */
   readonly capital: number;
 }
 
@@ -135,6 +145,7 @@ const LINE_KEYS = [
   "noi",
   "reserves",
   "renovationCost",
+  "oneTimeCapital",
   "capital",
 ] as const;
 
@@ -186,6 +197,12 @@ export function projectMultifamily(inputs: MultifamilyInputs, monthCount: number
     }
   }
 
+  const oneTime = new Array<number>(monthCount).fill(0);
+  for (const item of inputs.capitalItems) {
+    if (!Number.isInteger(item.month) || item.month < 0) throw new RangeError("A capital item needs a month of 0 or later");
+    if (item.amount < 0) throw new RangeError("A capital item cannot be negative");
+    if (item.month < monthCount) oneTime[item.month]! += item.amount;
+  }
   const baseRent = inputs.unitTypes.reduce((total, u) => total + u.units * u.marketRentMonthly, 0);
   const baseExpenses = inputs.expenseLines.reduce((total, line) => total + line.yearOneAmount, 0);
 
@@ -233,7 +250,8 @@ export function projectMultifamily(inputs: MultifamilyInputs, monthCount: number
       noi,
       reserves,
       renovationCost,
-      capital: reserves + renovationCost,
+      oneTimeCapital: oneTime[m]!,
+      capital: reserves + renovationCost + oneTime[m]!,
     });
   }
 

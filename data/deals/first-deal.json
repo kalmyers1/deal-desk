@@ -1,0 +1,45 @@
+{
+  "id": "marlowe-court",
+  "name": "Marlowe Court Apartments",
+  "addressLine": "Ballpark neighborhood, Salt Lake City (fictional building, location approximate)",
+  "submarketId": "granary-ballpark",
+  "pin": { "lat": 40.7412, "lng": -111.8925 },
+  "yearBuilt": 1964,
+  "buildingSf": 5025,
+  "landSf": 9150,
+  "brokerName": "Dana Whitlock, Wasatch Front Apartment Advisors (fictional)",
+  "sellerName": "the Okafor family trust (fictional)",
+  "bankName": "Jordan River Community Bank (fictional)",
+  "units": [
+    { "unit": "1", "type": "1BR", "sf": 640, "rent": 1195, "tenant": "R. Alvarez", "moveIn": "2022-07-01", "leaseEnd": "2027-06-30", "deposit": 900 },
+    { "unit": "2", "type": "1BR", "sf": 640, "rent": 1210, "tenant": "K. Tanaka", "moveIn": "2026-04-01", "leaseEnd": "2027-03-31", "deposit": 1200 },
+    { "unit": "3", "type": "1BR", "sf": 655, "rent": 1225, "tenant": "M. Lindqvist", "moveIn": "2024-09-15", "leaseEnd": null, "deposit": 1000 },
+    { "unit": "4", "type": "1BR", "sf": 655, "rent": 1250, "tenant": "J. Pruitt", "moveIn": "2025-11-01", "leaseEnd": "2026-10-31", "deposit": 1250 },
+    { "unit": "5", "type": "1BR", "sf": 640, "rent": 1180, "tenant": "S. Okonkwo", "moveIn": "2021-02-01", "leaseEnd": null, "deposit": 850 },
+    { "unit": "6", "type": "2BR", "sf": 890, "rent": 1550, "tenant": "D. and L. Marsh", "moveIn": "2023-06-01", "leaseEnd": "2027-05-31", "deposit": 1500 },
+    { "unit": "7", "type": "2BR", "sf": 905, "rent": 1575, "tenant": "A. Haddad", "moveIn": "2025-08-01", "leaseEnd": "2027-07-31", "deposit": 1575 }
+  ],
+  "otherIncomePerUnitMonth": 15,
+  "trailingYear": {
+    "lastMonth": "2026-12-01",
+    "turnoverVacancy": { "unit": "2", "monthIndex": 2 },
+    "repairsByMonth": [420, 610, 1380, 540, 390, 720, 980, 450, 610, 830, 560, 660],
+    "utilitiesByMonth": [910, 880, 760, 650, 610, 640, 700, 710, 640, 650, 690, 800],
+    "adminByMonth": [180, 180, 520, 180, 180, 180, 180, 180, 180, 180, 180, 330],
+    "insurancePerUnit": 850,
+    "insuranceMonthIndex": 3,
+    "taxMonthIndex": 10
+  },
+  "nonPaying": { "unit": "4", "monthsUnpaid": 5, "evictionCost": 1500, "turnCost": 2500, "emptyMonthsAfterPurchase": 3 },
+  "insuranceQuotePerUnit": 870,
+  "assessment": {
+    "currentRatioToFairValue": 0.8,
+    "ratioByOwnershipYear": [0.93, 0.97],
+    "nominalTaxRateRecord": "slc.small-mf.property-tax-rate",
+    "note": "Assumed. How fast a Salt Lake County assessment follows market value has not been checked against a primary source (DECISIONS D-006)."
+  },
+  "capitalEvents": [{ "month": 20, "amount": 4200, "label": "Water heaters replaced" }],
+  "seller": { "type": "individual", "reasonForSelling": "The owner is retiring and wants to stop managing property.", "minimumToFairValue": 0.985, "askingToFairValue": 1.17, "timePressure": 0.5 },
+  "appraisal": { "ceilingToFairValue": 1.03, "noise": 0.02 },
+  "brokerProForma": { "vacancyRate": 0.03 }
+}

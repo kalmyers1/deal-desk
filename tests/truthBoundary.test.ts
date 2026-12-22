@@ -10,8 +10,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseDate } from "../src/engine/calendarDate";
-import { PLAYER, buildPropertyView, emptyKnowledge, learn } from "../src/game";
-import type { ActorId, PropertyView } from "../src/game";
+import { PLAYER, buildPropertyView, emptyKnowledge, learn } from "../src/game/knowledge";
+import type { ActorId, PropertyView } from "../src/game/knowledge";
 import type { Claim } from "../src/sim/claims";
 import { makePropertyTruth } from "../src/sim/truth";
 import type { PropertyId, PropertyTruth } from "../src/sim/truth";

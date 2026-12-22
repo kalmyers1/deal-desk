@@ -27,6 +27,7 @@ Needs Node.js 22.12 or newer.
 | `npm test` | Run all tests once |
 | `npm run check` | Type check, lint, layer rules and tests. Run before calling anything done. |
 | `npm run lint` | Lint and layer rules only |
+| `npm run e2e` | Builds the app and plays the whole deal in Chrome by the Excel route. Needs Chrome and LibreOffice. |
 | `npm run build` | Production build into `dist/` |
 
 ## Layout and layer rules
@@ -43,6 +44,12 @@ tests/       Vitest tests.
 ```
 
 `npm run lint` and `tests/layers.test.ts` fail on any import that breaks these rules.
+
+Two narrower rules since Phase 2: screens and the Excel layer import the game only through `src/game/index.ts` (`newSession`, `act`, `view`, `toSave`, `fromSave`), and only `src/sim` may read `data/deals/`, which holds hidden facts. The game state is opaque to screens: they get `view(session)`, a frozen copy of what the player knows, and change it only with `act(session, action)`. A save is the seed plus the list of actions.
+
+Do not print a deal's hidden facts in chat, commit messages or PROGRESS.md: Kal is the player. They go in `docs/SPOILERS_PHASE2.md`.
+
+Write code files with the editor's write tool, not shell heredocs.
 
 ## The rules that must never be broken
 

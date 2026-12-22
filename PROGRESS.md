@@ -4,7 +4,36 @@
 
 **Phase 0 (Foundation): approved by Kal, tagged `phase-0`.**
 **Phase 1 (Financial engine): built. Report in `docs/PHASE1_REPORT.md`.**
-**Phase 2 (One complete deal): in progress**, on research figures marked "not yet approved" (D-018). Work stops at the end of Phase 2.
+**Phase 2 (One complete deal): built, awaiting Kal's review.** It runs on research figures marked "not yet approved" (D-018). Work has stopped here.
+
+## Phase 2 acceptance (SPEC section 21)
+
+| Done when | Result |
+|---|---|
+| The player can finish it with the Excel route | Yes. `npm run e2e` plays the whole deal in Chrome: downloads the workbook from the page, fills the Submission sheet outside the game, re-saves it with LibreOffice, imports it through the file picker, and plays on to the post-mortem. Ending cash equals the scripted game's to the dollar. |
+| Both traps are discoverable | Yes. Each has two clues in documents the player receives before offering and one report or call that confirms it. Tests prove the clues are in those documents. A third clue is a false alarm that a report clears. |
+| The ledger reconciles | Yes. Cash equals the sum of ledger entries to the cent at every step; sources equal uses at closing; each month's ledger postings equal the simulation's month. |
+| Is it interesting? | **Kal's call.** The spec says to ask before building more. |
+
+Tests: 245 pass (`npm run check`), plus the browser play-through. No golden or Phase 1 expected value was changed.
+
+What Phase 2 contains: the deal and its documents (`src/sim`), the rules, ledger, bank, committee, model check and post-mortem (`src/game`), Excel export and import (`src/excel`), and the screens (`src/ui`): status bar with time controls, map, deal desk, portfolio, journal, data sources, settings and saves.
+
+### Balance test, single deal (gate from D-014)
+Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the Phase 2 building at $1,100,000 with a $560,000 loan leaves $181,250. With $25,000 a year of dead-deal costs, cash runs out after a median of 42 months of ownership (shortest 40, longest 46, 200 seeds). Without dead-deal costs it never runs out in 60 months. **The spread is too narrow to trust**: the stand-in market does not move in year 1 and the building has no random vacancy or repairs.
+
+### What is weak or unverified in Phase 2
+- **Every market and loan figure is unapproved**, and most cost and timing figures for reports are `assumed` with no source.
+- **The map tiles could not be tested.** The build machine cannot reach the tile service. The page falls back to the list, and that fallback is tested.
+- **Excel import is not tested on files saved by Excel, Google Sheets or Numbers.** Only LibreOffice and the library's own files.
+- **The market after purchase is a stand-in**, so the "market" step of the post-mortem is driven by a simple yearly random path, and luck can be large against a small deal.
+- **One deal has one right answer.** After one play-through the traps are known. Replay value arrives with the generator in Phase 3.
+- **The committee's questions are built from templates**, picked from the player's numbers. A thin answer gets one follow-up; the answers are not graded.
+- **At the asking price and the quoted loan, borrowing lowers the return.** That is intended (D-021), but it means the "typical" Stage 1 deal loses money on the loan unless the player negotiates. Kal should decide whether that is the first lesson he wants.
+- **The required-return table (D-007) is still unapproved**, so the post-mortem never says whether a return was high enough, only how it compared with the forecast.
+- The advisor's six recommended changes to Phase 1 conventions are deferred for Kal (D-022).
+
+The deal's hidden facts are in `docs/SPOILERS_PHASE2.md`. Do not read it before playing.
 
 ## Phase 1 acceptance
 
@@ -33,7 +62,7 @@ Nothing researched under a gate is used in the game until Kal approves it. For e
 | Before Phase 3 | The same for the remaining apartment lenders. Kal also approves the required-return table (D-007). | Not started |
 | Before each Phase 4 module | The same for that asset type (industrial, then retail, then office). | Not started |
 | Before Phase 5 | The same for investor return targets and terms. | Not started |
-| In Phase 2 | Run a single-deal version of the Stage 1 balance test (D-014) and report months of cash remaining. | Not started |
+| In Phase 2 | Run a single-deal version of the Stage 1 balance test (D-014) and report months of cash remaining. | Done: `docs/PHASE2_BALANCE.md` |
 | In Phase 3 | Run the full balance test across many seeds. | Not started |
 
 ## Open items
@@ -41,4 +70,5 @@ Nothing researched under a gate is used in the game until Kal approves it. For e
 - **Before Phase 3:** Kal approves the required-return table (D-007).
 - **Data:** nothing is `verified` yet. The 13 benchmark sources have not been opened. The Savills office link is on the firm's UK site and needs confirming. The MU zoning heights match the city's information sheet but have not been checked against the current code. Whether Utah's residential exemption needs a county application for rentals is not yet researched.
 - **Still to research** (SPEC section 15): apartment rents by class and submarket, current retail rent, operating expenses, construction costs, land prices, tenant improvement and commission norms, insurance, index rates and lender spreads, impact fees, property tax rates by tax area.
-- **Balance test (D-014):** first runs in Phase 3, when the property generator exists.
+- **Balance test (D-014):** single-deal version done in Phase 2. The full version runs in Phase 3, when the property generator exists.
+- **Kal to rule on:** the Phase 2 research figures, the report costs and lead times marked assumed, the D-020 design values, and the six D-022 recommendations.

@@ -120,3 +120,54 @@ Real practice varies on each of these. The choice is stated here and on screen.
 
 ### D-018 Phase 2 may start on unapproved figures (Kal, December 22, 2026)
 Kal: "Keep building, phase 2 can start with the research figures marked not yet approved." The researched loan, market and expense figures are loaded with an approval flag set to "not yet approved", shown that way wherever the game displays them, and kept in data files so they are easy to swap. Work stops at the end of Phase 2.
+
+## Phase 2
+
+### D-019 Excel files are written and read with write-excel-file and read-excel-file (Build)
+The Phase 0 plan named SheetJS. Its current version is not published on the npm registry, and the registry copy is old. `write-excel-file` and `read-excel-file` are small, maintained, and do only what the spec needs: write plain cells and read plain cells. Nothing in an imported file is run: formulas are read as their last saved values, and only the Submission sheet is used.
+
+Import reads by the key in column A, not by position, so rows may be moved and other sheets added. Every problem names its cell (`Submission!C12`). Tested on files written by the library and on a file re-saved by LibreOffice. **Not tested on files saved by Excel, Google Sheets or Numbers**: none is available on the build machine.
+
+### D-020 Phase 2 design values and stated limits (Build; all tunable, none approved)
+Design values live in `data/tuning/tuning.json` with `decidedIn: "D-020"`. They are game-design numbers, not market data, and each is an assumption: seller answers at most 3 offers; counters come down by round and never reveal the seller's limit; earnest money at least 1% of price; one 15-day extension; sale closes 60 days after listing; a forced sale takes 5% off the market price; earliest listing in month 12; committee asks 3 to 5 questions with one follow-up each.
+
+Stated limits, also printed in the game where they apply:
+- One deal, one bank, one seller. The seller answers the same day. No rival buyers.
+- The loan rate does not move between quote and closing. The bank loan accrues interest on 30/360.
+- Operations and loan payments start on the first of the month after closing. No prorations at closing.
+- Property tax is paid evenly through the year. The replacement reserve is treated as spent each month.
+- No refinancing: the property must be sold before the loan falls due. The sale is at the market price; the player does not negotiate it.
+- Attention (hours per week) is not modelled. The status bar says so.
+- An unsupported request for a price reduction is refused and counted, with no further effect. Reputation arrives in Phase 3.
+- **The market after purchase is a stand-in** (`src/sim/market.ts`): rent growth, vacancy, expense growth and cap rate move year by year around the research values, from the seed. It does not move in year 1. Phase 3 replaces it.
+- If an accepted offer cannot close for lack of cash, closing is refused, time stops at the closing date, and the player must walk away and lose the deposit (unless the financing condition applies).
+- Running out of cash stops time. The only way forward is a forced sale.
+
+Post-mortem (builds on D-008): forecast and actual are always compared on monthly timing, labelled. The bridge is on the unlevered IRR, in a fixed order that is printed with it: underwriting, then the deal actually closed and held, then property and execution under the market a careful buyer would have expected, then the market. The steps sum exactly. Leverage is shown separately. The verdict judges the forecast as well as the search for clues: a player who finds everything but buys a deal his own model said would lose money is told so.
+
+Engine change: `MultifamilyInputs` gained `capitalItems` (a dated one-time cost). No golden or new-case expected value changed.
+
+Data records gained a required `approval` field (`approved` or `not-yet-approved`). Every record is `not-yet-approved` today.
+
+### D-021 Advice taken from the advisor thread on Phase 2 (Build; the advisor is also Claude and wrote the spec, so this is not an independent check)
+- Negative leverage is the deal's main lesson, so the bank quote, the results screen, the committee and the post-mortem all show it.
+- The tax trap is narrow: the assessed value sits well below the price, and a call to the assessor explains the method without promising a number.
+- The non-paying unit is a one-time cost, not a permanent loss of income. The trailing 12 months shows a management fee line.
+- The bank's quote says "the lesser of", and the bank sizes on its own reading of the seller's statements.
+- A price-reduction step exists and is granted only on a finding in a report the player holds.
+- Excel import reads by key and names the cell.
+
+### D-022 Advisor's Phase 1 review: recommendations deferred for Kal (Build)
+The advisor recomputed N1 to N10 (38 values) and agrees with all of them. That satisfies neither D-009 nor independence: Kal's check is still owed. Full text: `docs/reviews/phase1-review.md`.
+
+It recommends six changes to D-017. **None is applied.** Each changes a finance convention, so each is Kal's call:
+1. Underwriting refuses actual/360 loans. Let it use the day count on the loan quote. (Phase 2 avoids the mismatch by making the bank loan 30/360.)
+2. Year 1 cash-on-cash: take renovation capital out of the numerator and add the renovation budget to the denominator; show the after-capital figure as a second line.
+3. Breakeven occupancy: divide by gross potential rent less loss to lease, plus other income, not by rent at full market.
+4. Renovations: vacancy, concessions and bad debt are taken on units already deducted as renovation downtime. Apply them net of downtime.
+5. Price against interest rate table: the loan stays at the same share of price even where the DSCR test would fail, and tax and closing costs do not move with price.
+6. DSCR and debt yield use NOI before reserves; lenders size after reserves. Label which is shown, or show both. (The Phase 2 screen labels it.)
+
+Test gaps it named, also open: N1 never returns capital mid-stream; N7 has no renovation; N10's second co-tenancy remedy cannot catch a bug in the total and needs a "lesser of" cap; N10's first remedy needs a breakpoint choice on the lease; N8 caps all recoverable expenses where real caps cover controllable ones only. It also notes, unverified, that a Utah sale may not mechanically reset the assessment, since assessors revalue yearly at market value. The Phase 2 tax clue is written to be true either way: the assessed value is below the price and the assessor describes yearly revaluation.
+
+One more item from the same review applies to Phase 2: the loan ledger uses the unrounded monthly payment and rounds each posting to the cent. A real loan pays a payment rounded to the cent. The difference is a few cents over the loan and the ledger still reconciles exactly, but it should be changed before real loan documents are compared with the ledger.

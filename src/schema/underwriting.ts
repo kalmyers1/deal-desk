@@ -50,6 +50,7 @@ export const multifamilyInputsSchema = z
     managementFeeRate: share,
     reservesPerUnitYear: money,
     renovations: z.array(renovationSchema).readonly(),
+    capitalItems: z.array(z.object({ month: z.number().int().nonnegative(), amount: money, label: z.string() }).strict().readonly()).readonly(),
   })
   .strict()
   .readonly();

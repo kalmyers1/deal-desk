@@ -304,6 +304,7 @@ describe("underwriting", () => {
       managementFeeRate: 0.06,
       reservesPerUnitYear: 300,
       renovations: [{ unitType: "1BR", units: 4, startMonth: 2, unitsPerMonth: 1, costPerUnit: 9_000, downtimeMonths: 1, monthlyPremium: 120 }],
+      capitalItems: [],
     },
     holdYears: 5,
     exitCapRate: 0.06,
