@@ -103,6 +103,17 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   await button("Documents (6)").click().catch(() => undefined);
   await page.screenshot({ path: join(work, "documents.png"), fullPage: true });
 
+  // The offering memorandum opens as its own document, with its pictures, and closes again.
+  await page.getByRole("button", { name: /^Documents \(/ }).click();
+  await page.locator(".doc-list button", { hasText: "offering memorandum" }).click();
+  await button("Open the offering memorandum").click();
+  const memorandum = page.getByRole("dialog");
+  await expect.poll(() => memorandum.getByRole("heading", { name: "7. Year 1 pro forma" }).count()).toBe(1);
+  await memorandum.getByRole("heading", { name: "Photographs" }).scrollIntoViewIfNeeded();
+  await expect.poll(() => memorandum.locator(".om-photos img").evaluateAll((images) => images.filter((image) => (image as HTMLImageElement).naturalWidth > 0).length)).toBe(4);
+  await button("Close the memorandum").click();
+  expect(await page.getByRole("dialog").count()).toBe(0);
+
   // Excel route: download, fill outside the game, re-save with LibreOffice, import.
   await button("Underwriting").click();
   const [download] = await Promise.all([page.waitForEvent("download"), button("Export workbook (.xlsx)").click()]);
@@ -145,11 +156,14 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   await confirm("End due diligence and go ahead", "Yes: end due diligence and go ahead");
   await advanceUntilBlocked("Next event", 40);
   await confirm("Close the purchase", "Yes: close the purchase");
+  await page.screenshot({ path: join(work, "closed.png"), fullPage: true });
 
   await button("Portfolio").click();
   for (let i = 0; i < 80 && !(await button("Sell the property").isEnabled().catch(() => false)); i++) await button("Next month").click();
   // The scripted player lists at month 34.
   for (let i = 0; i < 80 && !(await page.getByText("Months of operations so far").locator("xpath=following-sibling::td").innerText()).startsWith("34"); i++) await button("Next month").click();
+
+  await page.screenshot({ path: join(work, "portfolio.png"), fullPage: true });
 
   // Autosave: reload the page and the game is where it was.
   const dateBefore = await page.getByTestId("date").innerText();
@@ -173,6 +187,21 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   expect(await page.getByTestId("cash").innerText()).toBe(usd(scripted.status.cash));
   expect(await page.getByTestId("date").innerText()).toBe(scripted.status.date);
   expect(pageErrors).toEqual([]);
+  // The deal on one line: the chart ends on the same cash as the status bar.
+  expect(await page.locator(".story-ends strong").last().innerText()).toBe(await page.getByTestId("cash").innerText());
   await page.screenshot({ path: join(work, "post-mortem.png"), fullPage: true });
+  // The replay on the map: step back to the listing, see it labeled, and come back to the end.
+  await page.getByRole("navigation").getByRole("button", { name: "Neighborhood" }).click();
+  const replay = page.getByRole("slider", { name: /Step through the deal/ });
+  await replay.waitFor({ timeout: 30000 });
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Sold");
+  await replay.fill("0");
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Listed");
+  await replay.fill("12");
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(work, "replay.png"), fullPage: true });
+  await page.getByRole("button", { name: "Back to today" }).click();
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Sold");
+  expect(pageErrors).toEqual([]);
   console.log(`Screenshots and files: ${work}`);
 });

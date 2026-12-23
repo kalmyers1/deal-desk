@@ -14,6 +14,8 @@
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { BOARD_TEXT } from "./subject";
+import type { SubjectState, UnitMark } from "./subject";
 import type { Layout } from "./layout";
 
 export type Quality = "full" | "light";
@@ -25,6 +27,8 @@ export interface SceneOptions {
   readonly label: HTMLElement;
   readonly layout: Layout;
   readonly quality: Quality;
+  /** What the listed building shows: only what the player has been told. */
+  readonly subject: SubjectState;
   /** True when the person has asked their device for less motion. */
   readonly calm: boolean;
   readonly onPick: () => void;
@@ -36,6 +40,7 @@ export interface SceneHandle {
   setQuality(quality: Quality): void;
   setCalm(calm: boolean): void;
   setView(view: ViewName): void;
+  setSubject(subject: SubjectState): void;
   dispose(): void;
 }
 
@@ -217,10 +222,94 @@ export function createScene(options: SceneOptions): SceneHandle {
     cars.instanceMatrix.needsUpdate = true;
   };
 
-  // The listed building: a plain shape with a marked plot. Step 1 shows nothing more, because the teaser says nothing more.
+  // The listed building. Its shape is scenery; the windows, the board and the vans show what the player has been told (see ./subject.ts).
   const plot = layout.subject;
-  const subject = add(new THREE.BoxGeometry(plot.width, plot.height, plot.depth), standard(0xcfc8bb), plot.x, 0.4 + plot.height / 2, plot.z);
-  add(new THREE.BoxGeometry(plot.width + 1, 0.5, plot.depth + 1), standard(0x9aa39f), plot.x, 0.4 + plot.height + 0.25, plot.z);
+  const front = plot.z + plot.depth / 2;
+  const subject = add(new THREE.BoxGeometry(plot.width, plot.height, plot.depth), standard(0xb89478), plot.x, 0.4 + plot.height / 2, plot.z);
+  add(new THREE.BoxGeometry(plot.width + 1, 0.5, plot.depth + 1), standard(0x8d9794), plot.x, 0.4 + plot.height + 0.25, plot.z);
+  add(new THREE.BoxGeometry(plot.width, 0.25, 1.6), standard(0xa9aeab), plot.x, 0.4 + plot.height / 2, front + 0.8);
+  add(new THREE.BoxGeometry(plot.width, 0.9, 0.08), standard(0x3d464c), plot.x, 0.4 + plot.height / 2 + 0.55, front + 1.56, "none");
+  {
+    // Outside stairs at the east end.
+    const stairs = add(new THREE.BoxGeometry(5.2, 0.3, 1.3), standard(0x6e777b), plot.x + plot.width / 2 + 1.9, 0.4 + plot.height / 4, front + 0.8);
+    stairs.rotation.z = -Math.atan2(plot.height / 2, 5);
+  }
+  const MARKS: Record<UnitMark, THREE.MeshStandardMaterial> = {
+    unknown: keep(new THREE.MeshStandardMaterial({ color: 0x8794a0, roughness: 0.5 })),
+    claimed: keep(new THREE.MeshStandardMaterial({ color: 0xa08a5c, emissive: 0xe0a93b, emissiveIntensity: 0.3, roughness: 0.6 })),
+    confirmed: keep(new THREE.MeshStandardMaterial({ color: 0xffe0a0, emissive: 0xffc24a, emissiveIntensity: 1.5, roughness: 0.6 })),
+    unpaid: keep(new THREE.MeshStandardMaterial({ color: 0x14181b, roughness: 0.9 })),
+  };
+  const paneGeometry = keep(new THREE.BoxGeometry(2.3, 1.5, 0.12));
+  const doorGeometry = keep(new THREE.BoxGeometry(1, 2.2, 0.12));
+  const doorMaterial = keep(standard(0x2c3d52));
+  const vanGeometry = keep(new THREE.BoxGeometry(5, 2.2, 2.2));
+  const vanMaterial = keep(standard(0xf3f4f1));
+  const boardGeometry = keep(new THREE.PlaneGeometry(6, 2.6));
+  const postMaterial = keep(standard(0x3d464c));
+  const postGeometry = keep(new THREE.BoxGeometry(0.25, 3.4, 0.25));
+  const BOARD_COLORS: Record<string, string> = { "for-sale": "#f2b33d", selling: "#f2b33d", "under-contract": "#ff7a59", yours: "#4fd08f", sold: "#97a4b0" };
+  let subjectParts = new THREE.Group();
+  let boardTexture: THREE.CanvasTexture | null = null;
+  let boardMaterial: THREE.MeshBasicMaterial | null = null;
+  const drawSubject = (state: SubjectState) => {
+    scene.remove(subjectParts);
+    boardTexture?.dispose();
+    boardMaterial?.dispose();
+    boardTexture = null;
+    boardMaterial = null;
+    subjectParts = new THREE.Group();
+    // Units fill the ground floor first, as the unit numbers on a small walk-up do.
+    const lower = Math.ceil(state.units.length / 2);
+    state.units.forEach((mark, i) => {
+      const upper = i >= lower;
+      const inRow = upper ? state.units.length - lower : lower;
+      const slot = plot.width / inRow;
+      const x = plot.x - plot.width / 2 + slot * ((upper ? i - lower : i) + 0.5);
+      const y = 0.4 + (upper ? plot.height * 0.75 : plot.height * 0.25);
+      const pane = new THREE.Mesh(paneGeometry, MARKS[mark]);
+      pane.position.set(x + 0.55, y + 0.25, front + 0.05);
+      const door = new THREE.Mesh(doorGeometry, doorMaterial);
+      door.position.set(x - 1.45, y - 0.1, front + 0.05);
+      subjectParts.add(pane, door);
+    });
+    if (state.board !== "none") {
+      const picture = document.createElement("canvas");
+      picture.width = 480;
+      picture.height = 208;
+      const pen = picture.getContext("2d");
+      if (pen) {
+        pen.fillStyle = BOARD_COLORS[state.board] ?? "#f2b33d";
+        pen.fillRect(0, 0, 480, 208);
+        pen.fillStyle = "#10151a";
+        pen.font = `700 ${state.board === "under-contract" ? 54 : 86}px "Segoe UI", system-ui, sans-serif`;
+        pen.textAlign = "center";
+        pen.textBaseline = "middle";
+        pen.fillText(BOARD_TEXT[state.board], 240, 108);
+      }
+      boardTexture = new THREE.CanvasTexture(picture);
+      boardTexture.colorSpace = THREE.SRGBColorSpace;
+      boardMaterial = new THREE.MeshBasicMaterial({ map: boardTexture, side: THREE.DoubleSide });
+      const boardX = plot.x - plot.width / 2 - 1;
+      const board = new THREE.Mesh(boardGeometry, boardMaterial);
+      board.position.set(boardX, 4.4, front + 5.5);
+      for (const dx of [-2.6, 2.6]) {
+        const post = new THREE.Mesh(postGeometry, postMaterial);
+        post.position.set(boardX + dx, 2.1, front + 5.5);
+        subjectParts.add(post);
+      }
+      subjectParts.add(board);
+    }
+    for (let i = 0; i < state.visitors; i++) {
+      const van = new THREE.Mesh(vanGeometry, vanMaterial);
+      van.position.set(plot.x + plot.width / 2 - 3 - i * 6.5, 1.5, front + 9.5);
+      van.castShadow = true;
+      subjectParts.add(van);
+    }
+    scene.add(subjectParts);
+    renderer.shadowMap.needsUpdate = true;
+  };
+  drawSubject(options.subject);
   {
     const hw = plot.width / 2 + 3;
     const hd = plot.depth / 2 + 3;
@@ -259,7 +348,7 @@ export function createScene(options: SceneOptions): SceneHandle {
 
   const applyQuality = () => {
     const full = quality === "full";
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, full ? 1.5 : 1));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, full ? 1.25 : 1));
     renderer.shadowMap.enabled = full;
     sun.castShadow = full;
     renderer.shadowMap.needsUpdate = true;
@@ -366,8 +455,14 @@ export function createScene(options: SceneOptions): SceneHandle {
       if (calm) jumpTo(name);
       else flight = { from: { position: camera.position.clone(), target: controls.target.clone() }, to: name, startedAt: performance.now() };
     },
+    setSubject(next) {
+      drawSubject(next);
+      dirty = true;
+    },
     dispose() {
       disposed = true;
+      boardTexture?.dispose();
+      boardMaterial?.dispose();
       cancelAnimationFrame(request);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);

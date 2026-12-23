@@ -14,6 +14,11 @@ export function Panel({ title, children, note }: { title: string; children: Reac
   );
 }
 
+/** A small status mark. The word carries the meaning; the color repeats it. */
+export function Chip({ tone, children }: { tone: "done" | "open" | "locked" | "wait" | "risk" | "info"; children: ReactNode }) {
+  return <span className={`chip chip-${tone}`}>{children}</span>;
+}
+
 /** A cell value from a document: numbers with separators and right-aligned, everything else as written. Amounts are dollars unless the column says otherwise. */
 function cellText(cell: string | number | null): string {
   if (cell === null) return "";

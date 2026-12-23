@@ -1,4 +1,5 @@
 /** Journal: what happened, the underwriting you locked in, the cash ledger, and after the sale the post-mortem. */
+import { DealStory } from "./DealStory";
 import { useState } from "react";
 import type { GameView, PostMortem } from "../game";
 import { LEDGER_CATEGORIES } from "../game";
@@ -159,6 +160,7 @@ export function JournalPage({ view }: { view: GameView }) {
   const byCategory = LEDGER_CATEGORIES.map((category) => ({ category, total: cashEntries.filter((e) => e.category === category).reduce((t, e) => t + e.cents, 0) / 100 })).filter((c) => c.total !== 0);
   return (
     <>
+      <DealStory view={view} />
       {view.postMortem ? <PostMortemView pm={view.postMortem} /> : null}
       {view.outcome === "no-deal" ? <div className="notice">This deal ended without a purchase. Post-mortems on deals you passed arrive in Phase 3, when there is a market to compare against.</div> : null}
       <Panel title="What happened">

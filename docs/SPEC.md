@@ -571,6 +571,10 @@ Added December 23, 2026 at Kal's request (D-025). The 3D neighborhood becomes th
 3. Offer to closing: the offer as a letter with what it commits, the seller's reply, deadlines on the calendar, findings marked on the building.
 4. Hold, sale and ending: months pass in the scene, monthly statements drive the building and a chart of cash against underwriting, and the post-mortem is a replay.
 
+Between steps 1 and 2, at Kal's request (D-026): the screens around the neighborhood were redrawn as one dark interface with fixed color meanings, a "Next step" line, a Deal Desk overview with a stage rail, the offer shown as a letter, and the offering memorandum in the standard structure with illustrative photos, opened as its own document. This covers the documents, stage bar and offer letter parts of steps 2 and 3. What is left in those steps is what happens in the 3D scene.
+
+Also done ahead of the steps (D-027): the building's windows, board and vans show what the player has been told, short "moment" cards mark each step as it lands, and the Portfolio charts cash by month. Still to do from steps 2 to 4: months passing in the scene, a chart of cash against underwriting, and the post-mortem as a replay.
+
 A fifth step, real Salt Lake City streets from open map data with generated buildings on them, needs Kal's separate approval and a recorded license check.
 **Done when:** each step holds at least 30 frames a second in the widest view on Kal's PC (target 60), the whole deal still plays through in the browser test, and no truth data reaches the scene. Cranes, renovations and rival buildings are not drawn until the mechanics behind them exist.
 
@@ -637,6 +641,7 @@ Every term links to a plain definition, the formula and an example.
 - It should feel like a well-made professional desk with a model city on it: readable first, with motion that means something. No coins or confetti. A model city is allowed (D-025) on two conditions: every mark on a deal's building is a fact the player holds, and scenery is never mistaken for information.
 - Main areas: Neighborhood, Deal Desk, Portfolio, Capital, Research, Inbox, Journal.
 - Always visible: date, available cash, committed cash, monthly burn, months of cash remaining, next deadline and attention remaining.
+- Color has fixed meanings and is never the only signal: amber for the player's move, green for cash and done, red for a deadline or money at risk, blue for documents and information. No color, and no "Next step" wording, says whether a deal is good or bad (D-026).
 - Numbers are right-aligned with units and consistent decimals. Assumed, reported and verified figures look different.
 - Before any irreversible action, show what is being committed and what can be lost.
 - Every calculated figure can be opened to show its formula and inputs.

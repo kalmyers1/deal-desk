@@ -4,6 +4,60 @@ import { usd } from "./format";
 import type { GameApi } from "./useGame";
 import { ConfirmButton, Panel, Row } from "./widgets";
 
+/**
+ * Cash flow by month as bars: above the line the property paid you, below it you paid in.
+ * It draws the same ledger figures as the table under it and works nothing out.
+ */
+function CashChart({ rows }: { rows: readonly { month: number; cashFlow: number; notes: readonly string[] }[] }) {
+  if (rows.length === 0) return null;
+  const width = 1000;
+  const height = 220;
+  const top = 16;
+  const bottom = 26;
+  const largest = Math.max(1, ...rows.map((r) => Math.abs(r.cashFlow)));
+  const hasLoss = rows.some((r) => r.cashFlow < 0);
+  const zero = hasLoss ? top + (height - top - bottom) / 2 : height - bottom;
+  const reach = hasLoss ? (height - top - bottom) / 2 : height - top - bottom;
+  const slot = (width - 70) / rows.length;
+  const best = rows.reduce((a, b) => (b.cashFlow > a.cashFlow ? b : a));
+  const worst = rows.reduce((a, b) => (b.cashFlow < a.cashFlow ? b : a));
+  return (
+    <figure className="chart">
+      <figcaption>
+        Cash flow by month, after loan payments and capital. Best month: {usd(best.cashFlow)} (month {best.month}). Worst month: {usd(worst.cashFlow)} (month {worst.month}).
+      </figcaption>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Bar chart of cash flow for ${rows.length} months of ownership. The table below has every figure.`}>
+        <text x="0" y={top + 4} className="chart-label">
+          {usd(largest)}
+        </text>
+        {hasLoss ? (
+          <text x="0" y={height - bottom} className="chart-label">
+            {usd(-largest)}
+          </text>
+        ) : null}
+        {rows.map((r, i) => {
+          const size = (Math.abs(r.cashFlow) / largest) * reach;
+          return (
+            <rect key={r.month} className={r.cashFlow < 0 ? "chart-out" : "chart-in"} x={70 + i * slot + slot * 0.15} y={r.cashFlow < 0 ? zero : zero - size} width={Math.max(1, slot * 0.7)} height={Math.max(1, size)}>
+              <title>
+                Month {r.month}: {usd(r.cashFlow)}
+                {r.notes.length ? `. ${r.notes.join("; ")}` : ""}
+              </title>
+            </rect>
+          );
+        })}
+        <line x1="70" x2={width} y1={zero} y2={zero} className="chart-zero" />
+        <text x="70" y={height - 6} className="chart-label">
+          Month {rows[0]!.month}
+        </text>
+        <text x={width} y={height - 6} textAnchor="end" className="chart-label">
+          Month {rows[rows.length - 1]!.month}
+        </text>
+      </svg>
+    </figure>
+  );
+}
+
 export function PortfolioPage({ game, view }: { game: GameApi; view: GameView }) {
   const owned = view.owned;
   if (!owned) return <p className="note">You do not own anything yet. A property appears here when you close on it.</p>;
@@ -55,6 +109,7 @@ export function PortfolioPage({ game, view }: { game: GameApi; view: GameView })
         )}
       </Panel>
       <Panel title="Monthly statements" note="Actual results, from the ledger. NOI excludes loan payments and capital spending. The yearly reserve per unit is treated as spent on routine replacements; larger items such as building systems are charged on top of it.">
+        <CashChart rows={rows} />
         {rows.length === 0 ? (
           <p className="note">Operations start {owned.firstMonth}. The first month's results post a month later.</p>
         ) : (

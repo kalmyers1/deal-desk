@@ -6,7 +6,7 @@
 **Phase 1 (Financial engine): built. Report in `docs/PHASE1_REPORT.md`.**
 **Phase 2 (One complete deal): built, awaiting Kal's play-through.** Kal approved the sourced loan and market figures, the rent growth path and six convention changes on December 22, 2026 (D-024). Phase 3 is not approved. Work has stopped here.
 
-## Phase 2.5 (The neighborhood): step 1 of 4 built, awaiting Kal's review
+## Phase 2.5 (The neighborhood): step 1 of 4 merged; interface refresh awaiting Kal's review
 
 Kal approved the plan on December 23, 2026 (D-025; SPEC section 18). Work happens on branch `claude/project-thread-wbjzja`, off `phase-2-one-deal`, so the copy on Kal's PC does not change until he approves a step.
 
@@ -16,6 +16,10 @@ Kal approved the plan on December 23, 2026 (D-025; SPEC section 18). Work happen
 | 2. The building shows what you know; steps with more feel; offering memorandum as a broker's package | Not started |
 | 3. Offer to closing | Not started |
 | 4. Hold, sale and ending | Not started |
+
+**Interface refresh (D-026), built December 23, 2026, awaiting Kal's review.** Not one of the four steps: Kal asked for it after seeing step 1. Every screen has the new dark look. The status bar shows cash, the next deadline and a "Next step" line. The Deal Desk opens on an Overview with a stage rail and the road to an offer. The offer is shown as a letter. The offering memorandum has the standard sections and four AI-made photos, and opens over the whole window. Files: `src/ui/app.css`, `App.tsx`, `DealDesk.tsx`, `OfferingMemorandum.tsx`, `nextStep.ts`, `photos.ts`, `public/om/`, and the memorandum in `src/sim/firstDealDocuments.ts`. No view field was added, so the truth-boundary test did not need a new case. Checks: 261 tests and the 3 browser tests pass. Not checked: how it looks on Kal's screen size, and Excel-saved imports (unchanged).
+
+**Second pass (D-027), built December 23, 2026, awaiting Kal's review.** The building on the map is drawn from the player's facts (`src/ui/scene/subject.ts`): window marks, a stage board, vans for things on the way. Moment cards (`src/ui/moments.tsx`) mark each step. The Portfolio has a cash-by-month chart. The scene drops to Light by itself under 30 frames a second. Checks: 264 tests (three new truth-boundary tests for the scene) and the 3 browser tests pass. Third pass, same day: the Journal opens with cash over the whole deal, and the map has a replay slider from the listing to the sale (`src/ui/scene/story.ts`). 265 tests and the 3 browser tests pass. Kal's PC measured 44 to 51 frames a second on Full in City view with the window in front, so the 30 floor is met. Not built: underwriting drawn against actual cash month by month, which needs the engine to produce the underwritten monthly cash and Kal's approval.
 
 Checks for step 1: 260 tests pass (`npm run check`), and the browser tests pass (`npm run e2e`): the whole deal still plays through, the scene starts and draws, and the list opens the deal when 3D is blocked.
 

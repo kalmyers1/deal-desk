@@ -10,11 +10,15 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseDate } from "../src/engine/calendarDate";
+import { act, newSession, view as gameView } from "../src/game";
 import { PLAYER, buildPropertyView, emptyKnowledge, learn } from "../src/game/knowledge";
 import type { ActorId, PropertyView } from "../src/game/knowledge";
 import type { Claim } from "../src/sim/claims";
 import { makePropertyTruth } from "../src/sim/truth";
 import type { PropertyId, PropertyTruth } from "../src/sim/truth";
+import { storyPoints } from "../src/ui/scene/story";
+import { subjectState } from "../src/ui/scene/subject";
+import { playToClosing, playToContract } from "./helpers/play";
 
 const propertyId = "prop-test-1" as PropertyId;
 
@@ -130,5 +134,55 @@ describe("truth never reaches the screens", () => {
     // @ts-expect-error PropertyTruth is not a PropertyView. If this line stops erroring, the brand is broken.
     const attempt = () => showOnScreen(truth);
     expect(typeof attempt).toBe("function");
+  });
+});
+
+/**
+ * The 3D scene (Phase 2.5). The building is drawn from `subjectState`, which
+ * reads only the facts in the player's view. These tests play the real deal:
+ * a window may change only when a document the player holds says so.
+ */
+describe("the 3D building shows only what the player has been told", () => {
+  it("before the package it knows a unit count and nothing about any unit", () => {
+    const state = subjectState(gameView(newSession("canary-scene")));
+    expect(state.units.length).toBeGreaterThan(0);
+    expect(new Set(state.units)).toEqual(new Set(["unknown"]));
+    expect(state.board).toBe("for-sale");
+  });
+
+  it("with the rent roll, every unit is the seller's claim: no unit is marked differently from the others", () => {
+    let s = newSession("canary-scene");
+    s = act(s, { type: "signConfidentiality" });
+    s = act(s, { type: "advance", to: "event" });
+    expect(new Set(subjectState(gameView(s)).units)).toEqual(new Set(["claimed"]));
+    // Still true under contract, until a report says otherwise.
+    const contract = subjectState(gameView(playToContract({ seed: "canary-scene" })));
+    expect(new Set(contract.units)).toEqual(new Set(["claimed"]));
+    expect(contract.board).toBe("under-contract");
+  });
+
+  it("units change only once the lease audit is in the player's documents", () => {
+    const withAudit = gameView(playToClosing({ seed: "canary-scene" }));
+    expect(withAudit.documents.some((d) => d.document.id === "lease-audit")).toBe(true);
+    const marks = subjectState(withAudit).units;
+    expect(marks.every((m) => m === "confirmed" || m === "unpaid")).toBe(true);
+    const without = subjectState(gameView(playToClosing({ seed: "canary-scene", diligence: false, retrade: false })));
+    expect(new Set(without.units)).toEqual(new Set(["claimed"]));
+    expect(without.board).toBe("yours");
+  });
+
+  it("the replay shows each past day with only what was known by that day", () => {
+    const now = gameView(playToClosing({ seed: "canary-scene" }));
+    const stops = storyPoints(now);
+    const audit = now.documents.find((d) => d.document.id === "lease-audit")!.receivedOn;
+    expect(stops[0]!.label).toBe("Listed");
+    expect(new Set(stops[0]!.state.units)).toEqual(new Set(["unknown"]));
+    for (const stop of stops) {
+      // No stop before the audit arrived may show what the audit found.
+      if (stop.date < audit) expect(stop.state.units.every((m) => m === "unknown" || m === "claimed")).toBe(true);
+    }
+    // Dates never run backwards, and the last stop's cash is the cash in the status bar.
+    for (let i = 1; i < stops.length; i++) expect(stops[i]!.date >= stops[i - 1]!.date).toBe(true);
+    expect(stops[stops.length - 1]!.cash).toBeCloseTo(now.status.cash, 2);
   });
 });
