@@ -15,7 +15,7 @@
 | The ledger reconciles | Yes. Cash equals the sum of ledger entries to the cent at every step; sources equal uses at closing; each month's ledger postings equal the simulation's month. |
 | Is it interesting? | **Kal's call.** The spec says to ask before building more. |
 
-Tests: 255 pass (`npm run check`), plus the browser play-through. No golden or Phase 1 expected value was changed.
+Tests: 256 pass (`npm run check`), plus the browser play-through. No golden or Phase 1 expected value was changed.
 
 What Phase 2 contains: the deal and its documents (`src/sim`), the rules, ledger, bank, committee, model check and post-mortem (`src/game`), Excel export and import (`src/excel`), and the screens (`src/ui`): status bar with time controls, map, deal desk, portfolio, journal, data sources, settings and saves.
 
