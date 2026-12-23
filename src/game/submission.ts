@@ -223,7 +223,7 @@ export function toUnderwritingInputs(submission: Submission, unitMix: readonly U
             interestOnlyMonths: n("interestOnlyMonths"),
             feeRate: n("loanFeeRate"),
             prepaymentCostRate: n("prepaymentCostRate"),
-            dayCount: "30/360",
+            dayCount: "30/360", startDate: null,
           }
         : null,
     equity: null,

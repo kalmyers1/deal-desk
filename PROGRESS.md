@@ -4,7 +4,7 @@
 
 **Phase 0 (Foundation): approved by Kal, tagged `phase-0`.**
 **Phase 1 (Financial engine): built. Report in `docs/PHASE1_REPORT.md`.**
-**Phase 2 (One complete deal): built, awaiting Kal's review.** It runs on research figures marked "not yet approved" (D-018). Work has stopped here.
+**Phase 2 (One complete deal): built, awaiting Kal's play-through.** Kal approved the sourced loan and market figures, the rent growth path and six convention changes on December 22, 2026 (D-024). Phase 3 is not approved. Work has stopped here.
 
 ## Phase 2 acceptance (SPEC section 21)
 
@@ -15,15 +15,15 @@
 | The ledger reconciles | Yes. Cash equals the sum of ledger entries to the cent at every step; sources equal uses at closing; each month's ledger postings equal the simulation's month. |
 | Is it interesting? | **Kal's call.** The spec says to ask before building more. |
 
-Tests: 248 pass (`npm run check`), plus the browser play-through. No golden or Phase 1 expected value was changed.
+Tests: 255 pass (`npm run check`), plus the browser play-through. No golden or Phase 1 expected value was changed.
 
 What Phase 2 contains: the deal and its documents (`src/sim`), the rules, ledger, bank, committee, model check and post-mortem (`src/game`), Excel export and import (`src/excel`), and the screens (`src/ui`): status bar with time controls, map, deal desk, portfolio, journal, data sources, settings and saves.
 
 ### Balance test, single deal (gate from D-014)
-Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the Phase 2 building at $1,100,000 with a $560,000 loan leaves $181,250. With $25,000 a year of dead-deal costs, cash runs out after 42 months of ownership. Without dead-deal costs, which is how the game plays today, it never runs out in 60 months. **The 200 seeds are not a range of outcomes**: they change only the market from year 2. What moves the answer is in the sensitivity table: dead-deal costs of $15,000 or $35,000 give 53 or 35 months; investing the full $600,000 gives 35; one $30,000 repair gives 35; all the bad cases together give 26.
+Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the Phase 2 building at $1,100,000 with a $560,000 loan leaves $181,250. With $25,000 a year of dead-deal costs, cash runs out after 43 months of ownership. Without dead-deal costs, which is how the game plays today, it never runs out in 60 months. **The 200 seeds are not a range of outcomes**: they change only the market from year 2. What moves the answer is in the sensitivity table: dead-deal costs of $15,000 or $35,000 give 55 or 35 months; investing the full $600,000 gives 35; one $30,000 repair gives 35; all the bad cases together give 26.
 
 ### What is weak or unverified in Phase 2
-- **Every market and loan figure is unapproved**, and most cost and timing figures for reports are `assumed` with no source.
+- **Figures marked `assumed` are still unapproved**: operating costs per unit, closing and selling costs, and every report cost and lead time. The loan terms are approved for play but come from national broker sites, not a local bank.
 - **The map tiles could not be tested.** The build machine cannot reach the tile service. The page falls back to the list, and that fallback is tested.
 - **Excel import is not tested on files saved by Excel, Google Sheets or Numbers.** Only LibreOffice and the library's own files.
 - **The market after purchase is a stand-in**, so the "market" step of the post-mortem is driven by a simple yearly random path, and luck can be large against a small deal.
@@ -31,8 +31,7 @@ Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the 
 - **The committee's questions are built from templates**, picked from the player's numbers. A thin answer gets one follow-up; the answers are not graded.
 - **One design question about what the first deal teaches** is at the end of the spoiler file, for Kal after he has played.
 - **The required-return table (D-007) is still unapproved**, so the post-mortem never says whether a return was high enough, only how it compared with the forecast.
-- The advisor's six recommended changes to Phase 1 conventions are deferred for Kal (D-022).
-- **The advisor reviewed Phase 2 (D-023).** Four findings were fixed. One is open for Kal: the "expected" market holds this year's figures flat for eight years, which needs a sourced long-run growth figure to fix and changes the deal's value.
+- **The advisor reviewed Phase 2 (D-023).** Four findings were fixed, and Kal approved a rent growth path that settles the fifth (D-024). Long-run vacancy and expense growth are researched but not approved.
 
 The deal's hidden facts are in `docs/SPOILERS_PHASE2.md`. Do not read it before playing.
 
@@ -72,4 +71,4 @@ Nothing researched under a gate is used in the game until Kal approves it. For e
 - **Data:** nothing is `verified` yet. The 13 benchmark sources have not been opened. The Savills office link is on the firm's UK site and needs confirming. The MU zoning heights match the city's information sheet but have not been checked against the current code. Whether Utah's residential exemption needs a county application for rentals is not yet researched.
 - **Still to research** (SPEC section 15): apartment rents by class and submarket, current retail rent, operating expenses, construction costs, land prices, tenant improvement and commission norms, insurance, index rates and lender spreads, impact fees, property tax rates by tax area.
 - **Balance test (D-014):** single-deal version done in Phase 2. The full version runs in Phase 3, when the property generator exists.
-- **Kal to rule on:** the Phase 2 research figures, the report costs and lead times marked assumed, the D-020 design values, the six D-022 recommendations, and a long-run rent and expense growth figure (D-023).
+- **Kal to rule on:** the figures marked assumed, the D-020 design values, long-run vacancy and expense growth, and the hand-checked cases in `tests/conventions.test.ts`.

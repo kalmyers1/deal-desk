@@ -16,7 +16,7 @@
     "low": 5.3,
     "high": 6.2,
     "notes": "The range is Northmarq Q2 2026 deals with disclosed prices. The 5.8% point is a judgment, not a published figure. No source reports cap rates for buildings under 20 units.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.vacancy",
@@ -35,7 +35,7 @@
     "low": 6.0,
     "high": 7.3,
     "notes": "6.8% overall, 6.0% Class C in Q2 2026; 7.3% in Q1. Not specific to small buildings.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.credit-loss",
@@ -73,7 +73,7 @@
     "low": 950,
     "high": 1160,
     "notes": "Zumper $950 on Dec 22, 2026; Apartments.com $1,160 in Oct 2026. City-wide, all building sizes.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.rent-1br",
@@ -92,7 +92,7 @@
     "low": 1200,
     "high": 1404,
     "notes": "Zumper $1,200 on Dec 22, 2026; Apartments.com $1,404 at 657 SF in Oct 2026. City-wide, all building sizes.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.rent-2br",
@@ -111,7 +111,7 @@
     "low": 1550,
     "high": 1816,
     "notes": "Zumper $1,550; Apartments.com $1,816 at 985 SF. City-wide, all building sizes.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.rent-growth",
@@ -130,7 +130,45 @@
     "low": -1.6,
     "high": 2.0,
     "notes": "Apartments.com -1.6% over the past year; Northmarq -0.4% past year and a +2.0% forecast for 2026. The +2.0% is a broker forecast.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
+  },
+  {
+    "id": "slc.small-mf.rent-growth-year2",
+    "measure": "Rent growth, the year after next",
+    "value": 2.0,
+    "unit": "percent",
+    "definition": "Expected change in asking rent in the second year from now, on the way back to the long-run rate.",
+    "geography": "Salt Lake City",
+    "assetType": "multifamily",
+    "asOf": "December 2026",
+    "asOfPeriodEnd": null,
+    "retrievedOn": "2026-12-22",
+    "sourceName": "CoStar, July 6, 2026",
+    "sourceUrl": "https://www.costar.com/article/787541775/multifamily-rents-near-turning-point-in-salt-lake-city",
+    "status": "reported",
+    "low": 1.0,
+    "high": 2.5,
+    "notes": "CoStar: growth may have bottomed out in late 2025. Northmarq forecasts +2.0% for 2026. The 2.0% midpoint between this year and the long-run rate is a judgment on the shape of the recovery, not a published forecast.",
+    "approval": "approved"
+  },
+  {
+    "id": "slc.small-mf.rent-growth-long-run",
+    "measure": "Rent growth, long run",
+    "value": 2.5,
+    "unit": "percent",
+    "definition": "Average yearly change in apartment rent over past cycles, used from the third year on.",
+    "geography": "Salt Lake County and metro, all building sizes",
+    "assetType": "multifamily",
+    "asOf": "September 2022",
+    "asOfPeriodEnd": null,
+    "retrievedOn": "2026-12-22",
+    "sourceName": "Kem C. Gardner Policy Institute, September 2022 (CoStar data)",
+    "sourceUrl": "https://gardner.utah.edu/wp-content/uploads/Changing-AptMrkt-Sep2022.pdf",
+    "status": "verified",
+    "low": 2.0,
+    "high": 3.0,
+    "notes": "Checked against the report by the research thread on 2026-12-22: $804 in 2000, $939 in 2010, $1,213 in 2020, so 1.6% then 2.6% a year, 2.1% over 20 years. HUD (Dec 1, 2022) gives 3% a year for 2002 to 2007 and 2012 to 2020. The 2020 to 2022 boom is left out on purpose. After the last two weak spells growth returned to trend in 2 to 3 years; only two cycles, so that is thin.",
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.concessions",
@@ -168,7 +206,7 @@
     "low": 0.45,
     "high": 0.55,
     "notes": "0.924% is the researcher's sum of the listed 2025 levies, not a published total, times the 55% taxable share. Salt Lake City raised its own rate for 2026, so this is probably a little low.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.insurance",
@@ -206,7 +244,7 @@
     "low": 8,
     "high": 12,
     "notes": "Updated Dec 3, 2026: Salt Lake City 8% to 15%, Utah 8% to 12%. Quoted for rental homes, not apartment buildings.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.repairs",
@@ -301,7 +339,7 @@
     "low": 3,
     "high": 5,
     "notes": "NAA reports 2025 operating costs up 4.6%. National figure from a news summary.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.small-mf.selling-costs",

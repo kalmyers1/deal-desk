@@ -151,7 +151,7 @@ export function buildWorkbook(view: GameView, prefill: Submission = {}): Workboo
     ["Exit value = NOI for the 12 months AFTER the sale, divided by the exit cap rate. So a 5-year hold needs 6 years of NOI."],
     ["Loan payments are monthly, level, on a 30/360 basis. Yearly debt service is twelve monthly payments."],
     ["Timing: \"annual\" means each year's cash arrives at the end of that year and the IRR is solved on yearly flows. \"monthly\" means cash arrives monthly and the monthly IRR is annualized as (1 + monthly)^12 - 1. The same deal shows a higher IRR on monthly timing. State which you used."],
-    ["Equity multiple = all cash received / all cash paid in. Year 1 DSCR = year 1 NOI / year 1 debt service."],
+    ["Equity multiple = all cash received / all cash paid in. Year 1 DSCR = year 1 NOI BEFORE reserves / year 1 debt service. A lender tests NOI after reserves; the game shows both."],
     ["Tolerances when your results are compared: 25 basis points on IRR, 0.02x on multiples and DSCR, 1% on NOI and sale price."],
     [],
     [bold("Fiction notice")],

@@ -94,7 +94,7 @@ describe("the data record format itself", () => {
     expect(dataRecordSchema.safeParse({ ...good, definition: "" }).success).toBe(false);
   });
 
-  it("every record the game uses matches the format, has a unique id, and none is approved yet", () => {
+  it("every record the game uses matches the format and has a unique id", () => {
     const records = allRecords().flatMap((g) => g.records);
     expect(records.length).toBeGreaterThan(40);
     for (const r of records) {
@@ -102,7 +102,18 @@ describe("the data record format itself", () => {
       expect(result.success ? [] : result.error.issues).toEqual([]);
     }
     expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
-    expect(records.filter((r) => r.approval === "approved")).toEqual([]);
+  });
+
+  it("only what Kal approved on December 22, 2026 is approved: the sourced bank loan and small apartment figures", () => {
+    const groups = allRecords();
+    const approvedGroups = ["Bank loan terms", "Small apartment buildings"];
+    for (const g of groups) {
+      for (const r of g.records) {
+        const shouldBe = approvedGroups.includes(g.group) && r.status !== "assumed";
+        expect(r.approval === "approved", r.id).toBe(shouldBe);
+      }
+    }
+    expect(groups.flatMap((g) => g.records).filter((r) => r.approval === "approved")).toHaveLength(21);
   });
 
   it("a record without a source is marked assumed, and an assumed record claims no source", () => {

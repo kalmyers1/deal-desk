@@ -310,7 +310,7 @@ describe("underwriting", () => {
     exitCapRate: 0.06,
     sellingCostRate: 0.03,
     exitTax: { mode: "asProjected" },
-    loan: { amount: 1_200_000, annualRate: 0.0675, amortizationYears: 25, interestOnlyMonths: 0, feeRate: 0.01, prepaymentCostRate: 0.01, dayCount: "30/360" },
+    loan: { startDate: null, amount: 1_200_000, annualRate: 0.0675, amortizationYears: 25, interestOnlyMonths: 0, feeRate: 0.01, prepaymentCostRate: 0.01, dayCount: "30/360" },
     equity: { lpShare: 0.9, prefRate: 0.08, promote: 0.2 },
     stabilizedYear: 2,
     reasonsForBuying: "Test",

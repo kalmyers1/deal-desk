@@ -325,7 +325,7 @@ function LoanPanel({ game, view }: { game: GameApi; view: GameView }) {
   const [amount, setAmount] = useState("");
   const underContract = view.contract !== null && view.owned === null;
   return (
-    <Panel title={view.loan.bankName} note="One bank loan is available in this phase. Its terms come from the research figures below, none of which is approved yet.">
+    <Panel title={view.loan.bankName} note="One bank loan is available in this phase. Its terms come from national broker sites, not from a Salt Lake City bank: fine for play, not for a real deal.">
       <table className="results">
         <tbody>
           <Row label="Interest rate, fixed">

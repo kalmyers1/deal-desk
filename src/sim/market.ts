@@ -6,8 +6,8 @@
  * file makes two paths from the researched figures:
  *
  *   neutral    what a careful person would have expected at purchase: the
- *              researched rent growth, vacancy, expense growth and cap rate,
- *              held flat. The post-mortem uses it to separate luck from judgment.
+ *              researched vacancy, expense growth and cap rate held flat,
+ *              and rent growth returning to its long-run rate by year 3 (D-023). The post-mortem uses it to separate luck from judgment.
  *   simulated  the neutral path plus seeded random movement. This is what
  *              actually happens in a game.
  *
@@ -34,7 +34,8 @@ export const PATH_YEARS = 8;
 export function neutralPath(): MarketPath {
   const fill = (value: number, n: number) => new Array<number>(n).fill(value);
   return {
-    rentGrowth: fill(figureValue("slc.small-mf.rent-growth"), PATH_YEARS),
+    // Approved by Kal on December 22, 2026 (D-023): this year's figure, a step back toward trend, then the long-run rate.
+    rentGrowth: [figureValue("slc.small-mf.rent-growth"), figureValue("slc.small-mf.rent-growth-year2"), ...fill(figureValue("slc.small-mf.rent-growth-long-run"), PATH_YEARS - 2)],
     vacancy: fill(figureValue("slc.small-mf.vacancy"), PATH_YEARS),
     expenseGrowth: fill(figureValue("slc.small-mf.expense-growth"), PATH_YEARS),
     capRate: fill(figureValue("slc.small-mf.cap-rate"), PATH_YEARS + 1),

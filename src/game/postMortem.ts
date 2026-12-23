@@ -337,7 +337,7 @@ export function buildPostMortem(state: GameState): PostMortem | null {
     },
     {
       label: "Your market view against the evidence",
-      explanation: `Your rent growth, vacancy, expense growth and exit cap rate are replaced by the research figures you were given, held flat: rent growth ${pct(neutral.rentGrowth[0]!)}, vacancy ${pct(neutral.vacancy[0]!)}, expense growth ${pct(neutral.expenseGrowth[0]!)}, cap rate ${pct(neutral.capRate[0]!)}. A negative number means your forecast was more hopeful than those figures; a positive one, more cautious. This is judgment, not luck. Holding today's figures flat is itself an assumption, and not yet an approved one.`,
+      explanation: `Your rent growth, vacancy, expense growth and exit cap rate are replaced by the research figures you were given: rent growth ${neutral.rentGrowth.slice(0, 3).map(pct).join(", then ")} a year from then on, vacancy ${pct(neutral.vacancy[0]!)}, expense growth ${pct(neutral.expenseGrowth[0]!)}, cap rate ${pct(neutral.capRate[0]!)}. A negative number means your forecast was more hopeful than those figures; a positive one, more cautious. This is judgment, not luck.`,
       change: diff(irrView, irr2),
       unleveredIrrAfter: irrView,
     },

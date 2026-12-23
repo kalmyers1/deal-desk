@@ -181,12 +181,17 @@ function Sensitivity({ table }: { table: SensitivityTable }) {
               {table.cells[i]!.map((cell, j) => (
                 <td key={j} className="num">
                   {cell === null ? "n/a" : percent(cell, 2)}
+                  {table.loanLimited?.[i]?.[j] ? " (loan cut)" : ""}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
+      <p className="note">
+        {table.note}
+        {table.loanLimited?.some((row) => row.some(Boolean)) ? ' "Loan cut" marks a cell where the coverage test allows a smaller loan than your share of price.' : ""}
+      </p>
     </div>
   );
 }
@@ -275,13 +280,16 @@ function Results({ version }: { version: UnderwritingView }) {
             <>
               <Row label="Levered IRR">{irrText(r.leveredIrr.irr, r.leveredIrr.timing)}</Row>
               <Row label="Equity multiple">{multiple(r.leveredMultiple, 2)}</Row>
-              <Row label="Year 1 DSCR" detail="NOI before reserves / debt service. The bank tests coverage after reserves.">{multiple(r.dscrByYear[0] ?? null, 2)}</Row>
-              <Row label="Debt yield" detail="Year 1 NOI / loan">{r.debtYield === null ? "n/a" : percent(r.debtYield, 2)}</Row>
+              <Row label="Year 1 DSCR, before reserves" detail="NOI before reserves / debt service. This is the figure compared with your model.">{multiple(r.dscrByYear[0] ?? null, 2)}</Row>
+              <Row label="Year 1 DSCR, after reserves" detail="NOI after reserves / debt service. This is the version a lender tests.">{multiple(r.dscrAfterReservesByYear[0] ?? null, 2)}</Row>
+              <Row label="Debt yield, before reserves" detail="Year 1 NOI / loan">{r.debtYield === null ? "n/a" : percent(r.debtYield, 2)}</Row>
+              <Row label="Debt yield, after reserves" detail="Year 1 NOI after reserves / loan">{r.debtYieldAfterReserves === null ? "n/a" : percent(r.debtYieldAfterReserves, 2)}</Row>
               <Row label="Loan to purchase price">{r.loanToPurchasePrice === null ? "n/a" : percent(r.loanToPurchasePrice, 1)}</Row>
             </>
           ) : null}
-          <Row label="Year 1 cash-on-cash" detail="Year 1 cash flow after debt and capital / equity at closing">{percent(r.yearOneCashOnCash, 2)}</Row>
-          <Row label="Breakeven occupancy" detail="(Year 1 expenses + debt service) / year 1 potential income">{percent(r.breakevenOccupancy, 1)}</Row>
+          <Row label="Year 1 cash-on-cash" detail="Year 1 cash flow after debt service and reserves, before renovation capital / (equity at closing + renovation budget)">{percent(r.yearOneCashOnCash, 2)}</Row>
+          <Row label="Year 1 cash-on-cash, after all capital" detail="Year 1 cash flow after debt service and all capital spending / equity at closing">{percent(r.yearOneCashOnCashAfterCapital, 2)}</Row>
+          <Row label="Breakeven occupancy" detail="(Year 1 expenses + debt service) / (year 1 market rent less loss to lease, plus other income)">{percent(r.breakevenOccupancy, 1)}</Row>
           <Row label="Sale price" detail={`NOI for the year after sale ${usd(d.sale.forwardNoi)} / exit cap rate`}>{usd(d.sale.grossPrice)}</Row>
           <Row label="Net sale proceeds to you" detail="After selling costs, loan payoff and prepayment charge">{usd(d.sale.netToEquity)}</Row>
         </tbody>

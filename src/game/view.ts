@@ -129,7 +129,7 @@ const resultCache = new WeakMap<object, { result: UnderwritingResult; sensitivit
 function resultsFor(version: UnderwritingVersion) {
   let cached = resultCache.get(version.inputs);
   if (!cached) {
-    cached = { result: underwrite(version.inputs), sensitivity: sensitivityTables(version.inputs) };
+    cached = { result: underwrite(version.inputs), sensitivity: sensitivityTables(version.inputs, { minDscr: bankTerms().minDscr }) };
     resultCache.set(version.inputs, cached);
   }
   return cached;

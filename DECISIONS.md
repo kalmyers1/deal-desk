@@ -183,3 +183,22 @@ Left for Phase 3 tuning: loss to lease is fixed for ever in the truth; the selle
 
 Research for this arrived on December 22, 2026 and is **not applied**: long-run rent growth 2.5% a year (range 2.0 to 3.0%), vacancy 5.5%, expense growth 3.5% (a judgment), reached by year 3. Sources and dates are in the research document, section "Long-run rent growth and the return to it". Applying it changes fair value, the asking price and the seller's minimum, so it changes the deal Kal is about to play. It waits for his approval of the figures and of the path's shape.
 
+### D-024 Kal's approvals of December 22, 2026 (Kal: "approved")
+Kal approved three things the coordinator put to him together. All are now in.
+
+**1. The expected rent growth path (settles D-023):** +1.0% in year 1, +2.0% in year 2, +2.5% a year from year 3. Two new data records carry the year 2 and long-run figures with their sources. Vacancy (6.0%), expense growth (4.0%) and the cap rate (5.8%) stay flat: the research thread also proposed a long-run vacancy of 5.5% and expense growth of 3.5%, but those were not in what Kal approved, and the 3.5% is a judgment. They wait for him.
+
+Effect on the first deal: the asking price, the seller's limit and the tax clue do not change, because the building is valued on year 1 income. What changes is what a careful forecast shows, and the sale value in later years. Numbers are in the spoiler file.
+
+**2. Loan and market figures.** The 21 figures in the bank loan and small apartment files that have a named source are marked approved. Kal's caution, recorded: the loan terms come from national broker sites, not a Salt Lake City bank; fine for play, to be checked with a local lender before relying on them. **Still not approved:** every figure marked `assumed` (closing costs, the bank's vacancy floor, appraisal fee, commitment time, credit loss, insurance, repairs, utilities, administrative, reserve, selling costs, and all report costs and lead times), the 13 older benchmarks, the D-020 design values and the required-return table (D-007).
+
+**3. The six convention changes in D-022.** This replaces the matching lines of D-017.
+1. Underwriting accepts an actual/360 loan when given an assumed closing date. The Phase 2 bank loan stays 30/360.
+2. Year 1 cash-on-cash = cash flow after debt service and reserves, before renovation capital / (equity at closing + renovation budget). The after-all-capital figure is shown as a second line.
+3. Breakeven occupancy = (year 1 expenses + debt service) / (market rent less loss to lease, plus other income).
+4. Vacancy, concessions and bad debt are charged on rent net of renovation downtime.
+5. The price against interest rate table sizes the loan as the lower of its share of price and what the lender's coverage test allows on year 1 NOI after reserves, marks the cells where the loan was cut, and states that property tax and closing costs are held.
+6. DSCR and debt yield are shown both before and after reserves, each labelled. The Excel check still compares the before-reserves DSCR, as the workbook's Read Me says.
+
+No golden test value (G1 to G14) and no N1 to N10 value changed: none of those cases has a renovation, loss to lease in a breakeven figure, or an actual/360 underwriting. `projectDeal`'s own cash-on-cash (G4) is untouched; the new definition lives in `underwrite`. Each change has a hand-checked case in `tests/conventions.test.ts`. Those cases are new and, like N1 to N10, await Kal's check (D-009).
+

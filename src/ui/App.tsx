@@ -86,7 +86,7 @@ function StartPage({ game }: { game: GameApi }) {
       <section className="notice" aria-label="Fiction notice">
         <strong>This is a game, not an investment tool.</strong> Every property, person and company in it is fictional. Nothing here describes a real building as being for sale, distressed or contaminated.
       </section>
-      <Panel title="New game" note="Phase 2: one apartment deal, one bank loan. You start with $750,000 and overhead of $3,000 a month. The market figures behind the deal are research values that have not been approved yet; each is listed under Data sources.">
+      <Panel title="New game" note="Phase 2: one apartment deal, one bank loan. You start with $750,000 and overhead of $3,000 a month. Every market figure behind the deal is listed under Data sources with its source, and marked where it is an assumption that has not been approved.">
         <div className="fields">
           <label>
             Seed <input name="seed" value={seed} onChange={(e) => setSeed(e.target.value)} />

@@ -7,6 +7,7 @@
  * `UnderwritingInputs` type ever disagree.
  */
 import { z } from "zod";
+import type { CalendarDate } from "../engine/calendarDate";
 import type { UnderwritingInputs } from "../engine/underwriting";
 
 const rate = z.number().finite();
@@ -79,6 +80,7 @@ export const underwritingInputsSchema = z
         feeRate: share,
         prepaymentCostRate: share,
         dayCount: z.enum(["30/360", "actual/360"]),
+        startDate: z.custom<CalendarDate>((v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)).nullable(),
       })
       .strict()
       .readonly()

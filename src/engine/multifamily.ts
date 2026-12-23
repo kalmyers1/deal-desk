@@ -17,8 +17,9 @@
  *   - Reserves and renovation cost   (capital items, shown below NOI)
  *
  * Conventions:
- *  - Loss to lease, vacancy, concessions and bad debt are each a share of
- *    gross potential rent. Real statements vary (bad debt is sometimes taken
+ *  - Loss to lease is a share of gross potential rent. Vacancy, concessions
+ *    and bad debt are each a share of gross potential rent less renovation
+ *    downtime, so an emptied unit is not counted twice (D-024). Real statements vary (bad debt is sometimes taken
  *    on billed rent), so the convention is stated on screen.
  *  - "By year" inputs take one value for every year, or a list. A list
  *    shorter than the projection repeats its last value.
@@ -215,10 +216,12 @@ export function projectMultifamily(inputs: MultifamilyInputs, monthCount: number
 
     const grossPotentialRent = (baseRent + premiumBase[m]!) * rentIndex;
     const lossToLease = grossPotentialRent * valueForYear(inputs.lossToLeaseRate, y);
-    const vacancy = grossPotentialRent * valueForYear(inputs.vacancyRate, y);
     const renovationDowntime = downRentBase[m]! * rentIndex;
-    const concessions = grossPotentialRent * valueForYear(inputs.concessionsRate, y);
-    const badDebt = grossPotentialRent * valueForYear(inputs.badDebtRate, y);
+    // Units empty for renovation cannot also be vacant, on concession or in arrears (D-024).
+    const rentable = grossPotentialRent - renovationDowntime;
+    const vacancy = rentable * valueForYear(inputs.vacancyRate, y);
+    const concessions = rentable * valueForYear(inputs.concessionsRate, y);
+    const badDebt = rentable * valueForYear(inputs.badDebtRate, y);
     const otherIncome = inputs.otherIncomePerUnitMonth * totalUnits * otherIndex;
     const utilityReimbursement = inputs.utilityReimbursementPerUnitMonth * totalUnits * otherIndex;
     const effectiveGrossIncome =

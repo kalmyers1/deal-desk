@@ -16,7 +16,7 @@
     "low": 6.75,
     "high": 7.75,
     "notes": "Community banks 7.20% to 7.74%, credit unions 6.76% to 7.12%. Second source: Select Commercial (selectcommercial.com/multifamily-loans/utah/), from 6.75% best case. Both are national loan-broker sites, not a Salt Lake City bank.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.max-ltv",
@@ -35,7 +35,7 @@
     "low": 65,
     "high": 75,
     "notes": "Same two broker pages as the rate.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.min-dscr",
@@ -54,7 +54,7 @@
     "low": 1.2,
     "high": 1.4,
     "notes": "Community banks 1.25x to 1.40x, credit unions 1.25x.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.amortization",
@@ -73,7 +73,7 @@
     "low": 25,
     "high": 30,
     "notes": "America First Credit Union (a Utah lender) states up to 25 years: americafirst.com/business/business-loans/commercial-real-estate.html.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.term",
@@ -92,7 +92,7 @@
     "low": 3,
     "high": 10,
     "notes": "Community banks fix for 3 to 5 years. America First: 10-year call with resets every five years.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.origination-fee",
@@ -111,7 +111,7 @@
     "low": 0.5,
     "high": 1.0,
     "notes": "From the program table on the source page.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.prepay-year1",
@@ -130,7 +130,7 @@
     "low": 0,
     "high": 3,
     "notes": "Select Commercial gives 3-2-1 as its example. America First states no prepayment charge. Sources disagree.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.prepay-year2",
@@ -149,7 +149,7 @@
     "low": 0,
     "high": 2,
     "notes": "See year 1.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.prepay-year3",
@@ -168,7 +168,7 @@
     "low": 0,
     "high": 1,
     "notes": "See year 1.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   },
   {
     "id": "slc.bank-loan.third-party-closing-costs",
@@ -263,6 +263,6 @@
     "low": null,
     "high": null,
     "notes": "Value for December 3, 2026.",
-    "approval": "not-yet-approved"
+    "approval": "approved"
   }
 ]

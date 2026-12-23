@@ -64,7 +64,16 @@ The bank lends at 7.25% on a 25-year schedule, which costs about 8.67% of the lo
 
 ## What a good outcome looks like
 
-At $1,100,000 with a $560,000 loan and a 5-year plan, a correct model forecasts about 3.4% unlevered and about -0.6% levered. The honest conclusions are to bid lower, borrow less, or pass. The game does not stop the player from buying.
+On the approved research figures (rent growth 1.0%, 2.0%, then 2.5%; exit cap 5.8%; 5-year plan, annual timing):
+
+| Price | Loan | Unlevered IRR | Levered IRR |
+|---|---|---|---|
+| $1,290,000 (asking) | $560,000 | 2.1% | -2.0% |
+| $1,100,000 | $560,000 | 5.6% | 4.0% |
+| $1,100,000 | none | 5.6% | n/a |
+| $1,085,000 (the seller's limit) | $400,000 | 5.9% | 5.1% |
+
+So near the seller's limit the building earns a little more than the 4.92% Treasury without debt, and every dollar borrowed at 7.25% still lowers the return. The honest conclusions are to bid well below asking and borrow little or nothing, or to pass. Before the approved rent path (D-024) the same deal showed about 3.4% unlevered, and "pass" was the only right answer. The game does not stop the player from buying.
 
 ## Design advice from the advisor thread (moved here from DECISIONS.md D-021)
 

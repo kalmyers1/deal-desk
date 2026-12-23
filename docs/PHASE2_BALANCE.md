@@ -4,7 +4,7 @@ Written by `tests/balance.test.ts` on every test run. Do not edit by hand.
 
 **Question (D-014):** does a player who puts most of his $750,000 into one typical deal, and loses $25,000 a year on dead deals, last about 3 years without a sale or refinance?
 
-**How it was run.** The scripted player buys the Phase 2 building at $1,100,000 with a $560,000 bank loan, orders every report, wins the supported credit, and then never sells. 200 seeds, each a different market. The run stops at month 60, when the loan falls due. Every market and loan figure used is still marked not yet approved.
+**How it was run.** The scripted player buys the Phase 2 building at $1,100,000 with a $560,000 bank loan, orders every report, wins the supported credit, and then never sells. 200 seeds, each a different market. The run stops at month 60, when the loan falls due. The sourced loan and market figures are approved (D-024); the operating costs per unit and closing costs are assumed figures, not yet approved.
 
 | | |
 |---|---|
@@ -18,10 +18,10 @@ Written by `tests/balance.test.ts` on every test run. Do not edit by hand.
 
 | Case | Shortest | 10th percentile | Median | 90th percentile | Longest | Out before end of year 2 | Out before end of year 3 | Never out in 60 months |
 |---|---|---|---|---|---|---|---|---|
-| With $25,000 a year of dead-deal costs | 40 | 41 | 42 | 44 | 46 | 0.0% | 0.0% | 0.0% |
+| With $25,000 a year of dead-deal costs | 40 | 41 | 43 | 45 | 47 | 0.0% | 0.0% | 0.0% |
 | Without dead-deal costs | more than 60 | more than 60 | more than 60 | more than 60 | more than 60 | 0.0% | 0.0% | 100.0% |
 
-Cash at month 60 with dead-deal costs: lowest -$93,748, median -$73,184, highest -$47,436.
+Cash at month 60 with dead-deal costs: lowest -$87,138, median -$66,162, highest -$39,975.
 
 ## What moves the answer
 
@@ -29,12 +29,12 @@ The seeds change only the market from year 2. The building is the same in every 
 
 | Case | Months of ownership until cash runs out (median) | Year 1 burn |
 |---|---|---|
-| Base case: $25,000 a year of dead-deal costs | 42 | $54,783 |
-| Dead-deal costs $15,000 a year | 53 | $44,783 |
+| Base case: $25,000 a year of dead-deal costs | 43 | $54,783 |
+| Dead-deal costs $15,000 a year | 55 | $44,783 |
 | Dead-deal costs $35,000 a year | 35 | $64,783 |
 | No dead-deal costs (how the game plays today) | more than 60 | $29,783 |
 | $600,000 invested, as D-014 words it ($31,250 more) | 35 | $54,783 |
-| 2 more empty unit-months a year | 40 | $57,483 |
+| 2 more empty unit-months a year | 41 | $57,483 |
 | 4 more empty unit-months a year | 38 | $60,183 |
 | One $30,000 repair | 35 | $54,783 |
 | $600,000 invested, 2 empty unit-months a year and one $30,000 repair | 26 | $57,483 |

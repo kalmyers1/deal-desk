@@ -196,7 +196,7 @@ describe("single-deal Stage 1 balance test", () => {
       "",
       `**Question (D-014):** does a player who puts most of his $750,000 into one typical deal, and loses $25,000 a year on dead deals, last about ${target} years without a sale or refinance?`,
       "",
-      "**How it was run.** The scripted player buys the Phase 2 building at $1,100,000 with a $560,000 bank loan, orders every report, wins the supported credit, and then never sells. 200 seeds, each a different market. The run stops at month 60, when the loan falls due. Every market and loan figure used is still marked not yet approved.",
+      "**How it was run.** The scripted player buys the Phase 2 building at $1,100,000 with a $560,000 bank loan, orders every report, wins the supported credit, and then never sells. 200 seeds, each a different market. The run stops at month 60, when the loan falls due. The sourced loan and market figures are approved (D-024); the operating costs per unit and closing costs are assumed figures, not yet approved.",
       "",
       "| | |",
       "|---|---|",

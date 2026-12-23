@@ -231,7 +231,7 @@ export function TestPage() {
             rows.push(
               ["Year 1 debt service", usd(y1.debtService)],
               ["Year 1 DSCR", multiple(y1.dscr)],
-              ["Year 1 cash-on-cash", percent(result.yearOneCashOnCash)],
+              ["Year 1 cash-on-cash, after all capital", percent(result.yearOneCashOnCash)],
               ["Debt yield", percent(result.debtYield ?? 0)],
               ["Loan balance at sale", usd(result.sale.loanPayoff)],
               ["Equity invested", usd(result.sourcesAndUses.sources.equity)],
