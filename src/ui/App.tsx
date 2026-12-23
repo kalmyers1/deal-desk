@@ -5,14 +5,14 @@ import { DataSourcesPage } from "./DataSourcesPage";
 import { DealDesk } from "./DealDesk";
 import { usd } from "./format";
 import { JournalPage } from "./JournalPage";
-import { MapPage } from "./MapPage";
+import { NeighborhoodPage } from "./NeighborhoodPage";
 import { PortfolioPage } from "./PortfolioPage";
 import { TestPage } from "./TestPage";
 import { useGame } from "./useGame";
 import type { GameApi } from "./useGame";
 import { ConfirmButton, download, Panel } from "./widgets";
 
-const PAGES = ["Map", "Deal Desk", "Portfolio", "Journal", "Data sources", "Settings", "Engine test page"] as const;
+const PAGES = ["Neighborhood", "Deal Desk", "Portfolio", "Journal", "Data sources", "Settings", "Engine test page"] as const;
 type Page = (typeof PAGES)[number];
 
 const NOT_BUILT = [
@@ -183,7 +183,7 @@ function Settings({ game, view }: { game: GameApi; view: GameView }) {
 
 export function App() {
   const game = useGame();
-  const [page, setPage] = useState<Page>("Map");
+  const [page, setPage] = useState<Page>("Neighborhood");
   const view = game.view;
   const pages = view ? PAGES : (["Engine test page"] as const);
   const showEngine = page === "Engine test page";
@@ -194,7 +194,7 @@ export function App() {
         <p className="tagline">A real estate deal simulation set in Salt Lake City. Fictional properties, people and companies.</p>
         <nav aria-label="Pages">
           {!view ? (
-            <button type="button" aria-current={!showEngine} onClick={() => setPage("Map")}>
+            <button type="button" aria-current={!showEngine} onClick={() => setPage("Neighborhood")}>
               Start
             </button>
           ) : null}
@@ -220,8 +220,8 @@ export function App() {
         <p className="note">Loading.</p>
       ) : !view ? (
         <StartPage game={game} />
-      ) : page === "Map" ? (
-        <MapPage view={view} onOpen={() => setPage("Deal Desk")} />
+      ) : page === "Neighborhood" ? (
+        <NeighborhoodPage view={view} onOpen={() => setPage("Deal Desk")} />
       ) : page === "Deal Desk" ? (
         <DealDesk game={game} view={view} />
       ) : page === "Portfolio" ? (
