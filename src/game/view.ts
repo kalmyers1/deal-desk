@@ -80,7 +80,7 @@ export interface GameView {
   readonly committee: Committee | null;
   readonly offers: readonly OfferRecord[];
   readonly offerRoundsLeft: number;
-  readonly readyToOffer: { readonly ready: boolean; readonly reason: string };
+  readonly readyToOffer: { readonly ready: boolean; readonly reason: string; readonly steps: readonly { readonly label: string; readonly done: boolean; readonly where: string }[] };
   readonly contract: {
     readonly price: number;
     readonly signedOn: string;
@@ -212,13 +212,21 @@ function statusBar(state: GameState, rows: readonly StatementMonth[]): StatusBar
   };
 }
 
-function readiness(state: GameState): { ready: boolean; reason: string } {
-  if (!state.confidentialitySigned) return { ready: false, reason: "Sign the confidentiality agreement to receive the package." };
+function readiness(state: GameState): GameView["readyToOffer"] {
   const version = latestUnderwriting(state);
-  if (!version) return { ready: false, reason: "Submit your underwriting first." };
-  if (version.status === "needs-fix") return { ready: false, reason: "Your model's results differ from the engine's. Fix the model or explain the difference." };
-  if (!state.committee || state.committee.forVersion !== version.version || !state.committee.complete) return { ready: false, reason: "Answer the investment committee's questions." };
-  return { ready: true, reason: `Ready. You can offer up to the ${"$" + version.inputs.purchasePrice.toLocaleString("en-US")} you underwrote.` };
+  const modelOk = version !== undefined && version !== null && version.status !== "needs-fix";
+  const committeeOk = modelOk && state.committee !== null && state.committee.forVersion === version.version && state.committee.complete;
+  const roundsLeft = tuningNumber("offer.maxRounds") - state.offers.length;
+  const steps = [
+    { label: "Sign the confidentiality agreement", done: state.confidentialitySigned, where: "Tasks tab" },
+    { label: "Submit your underwriting", done: Boolean(version), where: "Underwriting tab: import your workbook, or use the in-game model if you switched it on in Settings" },
+    { label: "Your model's results match the engine's, or you have explained the difference", done: modelOk, where: "Underwriting tab: the table that compares your results with the engine's" },
+    { label: "Answer every investment committee question, including any follow-up", done: committeeOk, where: "Underwriting tab, at the bottom: type an answer in each box and press Give your answers" },
+    { label: "The seller will still take an offer", done: roundsLeft > 0, where: "The seller answers three offers. After that you can accept the last counter or pass." },
+  ];
+  const next = steps.find((s) => !s.done);
+  if (next) return { ready: false, reason: `Not ready to offer yet. Next: ${next.label.charAt(0).toLowerCase()}${next.label.slice(1)} (${next.where}).`, steps };
+  return { ready: true, reason: `Ready. You can offer up to the ${"$" + version!.inputs.purchasePrice.toLocaleString("en-US")} you underwrote. To offer more, submit underwriting at the higher price first.`, steps };
 }
 
 const USED_FIGURES = ["slc.bank-loan.rate", "slc.bank-loan.max-ltv", "slc.bank-loan.min-dscr", "slc.bank-loan.amortization", "slc.bank-loan.term", "slc.small-mf.cap-rate", "slc.small-mf.vacancy", "slc.small-mf.rent-1br", "slc.small-mf.rent-2br", "slc.small-mf.property-tax-rate"];
