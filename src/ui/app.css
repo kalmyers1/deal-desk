@@ -271,6 +271,7 @@ textarea {
 }
 .hud-change {
   display: inline-block;
+  margin-left: 8px;
   font-weight: 700;
   animation: settle 2.4s ease-out both;
 }
@@ -1256,6 +1257,151 @@ caption {
 }
 .clue h4 {
   margin: 4px 0;
+}
+
+/* Moments: a card when a step of the deal lands */
+.moment {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius);
+  animation: moment-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.moment[data-tone="move"] {
+  border-left-color: var(--move);
+}
+.moment[data-tone="done"] {
+  border-left-color: var(--cash);
+}
+.moment[data-tone="risk"] {
+  border-left-color: var(--risk);
+}
+.moment-art {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 112px;
+}
+.moment-sheet {
+  position: absolute;
+  inset: 6px 14px 6px 6px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, var(--sheet-line) 9px 10px) 10px 16px / calc(100% - 20px) 50px no-repeat,
+    var(--sheet);
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  animation: sheet-in 300ms ease-out both;
+}
+.moment-stamp {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #a3341a;
+  background: rgba(244, 241, 234, 0.92);
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: translateX(-50%) rotate(-9deg);
+  animation: stamp-in 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 220ms both;
+}
+.moment[data-tone="done"] .moment-stamp {
+  color: #1c7a4b;
+}
+.moment[data-tone="move"] .moment-stamp {
+  color: #8a5a00;
+}
+.moment[data-tone="info"] .moment-stamp {
+  color: #1f5f96;
+}
+.moment-text {
+  min-width: 0;
+}
+.moment-text strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.moment .actions {
+  margin: 10px 0 0;
+}
+@keyframes moment-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 -26px;
+  }
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+/* Neighborhood legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.legend li {
+  padding: 3px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Portfolio chart */
+.chart {
+  margin: 0 0 14px;
+}
+.chart figcaption {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.chart-in {
+  fill: var(--cash);
+}
+.chart-out {
+  fill: var(--risk);
+}
+.chart-zero {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.chart-label {
+  fill: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Start page */

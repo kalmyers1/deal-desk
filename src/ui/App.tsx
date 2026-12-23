@@ -6,6 +6,8 @@ import { DataSourcesPage } from "./DataSourcesPage";
 import { DealDesk } from "./DealDesk";
 import { usd } from "./format";
 import { JournalPage } from "./JournalPage";
+import { MomentCard, momentBetween } from "./moments";
+import type { Moment } from "./moments";
 import { NeighborhoodPage } from "./NeighborhoodPage";
 import { nextStep } from "./nextStep";
 import type { DeskTab, Go, PageName } from "./nextStep";
@@ -39,6 +41,7 @@ const NOT_BUILT = [
 /** What changed with the last action, worked out from the two views. Shown once, then replaced. */
 interface News {
   readonly id: number;
+  readonly moment: Moment | null;
   readonly cashChange: number;
   readonly items: readonly {
     readonly tone: "info" | "risk" | "done";
@@ -48,7 +51,7 @@ interface News {
 
 function newsBetween(before: GameView, after: GameView, id: number): News {
   const items: News["items"][number][] = [];
-  if (before.seed !== after.seed) return { id, cashChange: 0, items };
+  if (before.seed !== after.seed) return { id, moment: null, cashChange: 0, items };
   if (after.stage !== before.stage)
     items.push({
       tone: after.outcome && after.outcome !== "sold" ? "risk" : "done",
@@ -56,10 +59,10 @@ function newsBetween(before: GameView, after: GameView, id: number): News {
     });
   const held = new Set(before.documents.map((d) => d.document.id));
   for (const d of after.documents) if (!held.has(d.document.id)) items.push({ tone: "info", text: `Received: ${d.document.title}` });
-  return { id, cashChange: after.status.cash - before.status.cash, items };
+  return { id, moment: momentBetween(before, after), cashChange: after.status.cash - before.status.cash, items };
 }
 
-function StatusBar({ game, view, news, onGo }: { game: GameApi; view: GameView; news: News | null; onGo: (go: Go) => void }) {
+function StatusBar({ game, view, news, moment, onGo, onDismiss }: { game: GameApi; view: GameView; news: News | null; moment: Moment | null; onGo: (go: Go) => void; onDismiss: () => void }) {
   const s = view.status;
   const over = view.outcome !== null;
   const step = nextStep(view);
@@ -96,7 +99,7 @@ function StatusBar({ game, view, news, onGo }: { game: GameApi; view: GameView; 
                 <span key={news.id} className="hud-change" data-direction={news.cashChange > 0 ? "in" : "out"}>
                   {" "}
                   {news.cashChange > 0 ? "+" : "-"}
-                  {usd(Math.abs(news.cashChange))} last move
+                  {usd(Math.abs(news.cashChange))} just now
                 </span>
               ) : null}
             </span>
@@ -108,7 +111,7 @@ function StatusBar({ game, view, news, onGo }: { game: GameApi; view: GameView; 
             </span>
             <span className="hud-sub">Months of cash: {s.monthsOfCash === null ? "not falling" : s.monthsOfCash.toFixed(0)}</span>
           </div>
-          <div className="hud-tile hud-deadline" data-active={s.nextDeadline !== null}>
+          <div className="hud-tile hud-deadline" data-active={daysLeft !== null && daysLeft <= 30}>
             <span className="hud-label">Next deadline</span>
             {s.nextDeadline ? (
               <>
@@ -150,7 +153,8 @@ function StatusBar({ game, view, news, onGo }: { game: GameApi; view: GameView; 
             </button>
           ) : null}
         </div>
-        {news && news.items.length ? (
+        {news && moment ? <MomentCard key={news.id} moment={moment} onGo={onGo} onDismiss={onDismiss} /> : null}
+        {news && news.items.length && !moment ? (
           <ul key={news.id} className="news" aria-label="What just happened">
             {news.items.map((n) => (
               <li key={n.text} data-tone={n.tone}>
@@ -306,6 +310,8 @@ export function App() {
       view,
       news: seen.view && view ? newsBetween(seen.view, view, (seen.news?.id ?? 0) + 1) : null,
     });
+  const [dismissed, setDismissed] = useState(0);
+  const moment = seen.view === view && seen.news && seen.news.id !== dismissed ? seen.news.moment : null;
   const pages = view ? PAGES : (["Engine test page"] as const);
   const showEngine = page === "Engine test page";
   const go = (target: Go) => {
@@ -344,7 +350,7 @@ export function App() {
           </button>
         </div>
       ) : null}
-      {view && !showEngine ? <StatusBar game={game} view={view} news={seen.view === view ? seen.news : null} onGo={go} /> : null}
+      {view && !showEngine ? <StatusBar game={game} view={view} news={seen.view === view ? seen.news : null} moment={moment} onGo={go} onDismiss={() => setDismissed(seen.news?.id ?? 0)} /> : null}
       <div className="page" key={page}>
         {showEngine ? (
           <TestPage />

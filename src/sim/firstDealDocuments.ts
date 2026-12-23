@@ -168,7 +168,7 @@ export function buildDocument(truth: DealTruth, id: DocumentId, asOf: CalendarDa
             "Solid brick construction, with windows replaced in 2015 and a roof the owner has serviced regularly.",
             "Tenants pay their own electricity. Each unit has its own meter.",
             "Extra income from an owned coin laundry.",
-            "A size and price that a hands-on private owner can manage and finance with a local bank.",
+            "A building small enough for a hands-on private owner to run.",
           ]),
           section(
             "3. Property description",
@@ -198,8 +198,8 @@ export function buildDocument(truth: DealTruth, id: DocumentId, asOf: CalendarDa
           ),
           section("4. Location", [
             "The property is in the Ballpark neighborhood, just south of downtown Salt Lake City. Light rail, bus lines and the freeway are close by, and downtown jobs are a short ride away.",
-            "Ballpark is one of the city's fastest-changing neighborhoods. New apartment buildings have been going up alongside older houses and small apartment buildings like this one.",
-            "Renters here are a mix of downtown workers, students and long-time residents who want to stay close to the center of the city.",
+            "Ballpark is one of the city's fastest-changing neighborhoods.",
+            "The location suits renters who want to live close to the center of the city.",
           ]),
           section(
             "5. Unit mix and rents",
@@ -496,6 +496,8 @@ export function buildDocument(truth: DealTruth, id: DocumentId, asOf: CalendarDa
       const support = retradeSupport(truth)["non-paying-unit"]!;
       m.claim("leaseAudit.unitsPaying", n - 1, "units");
       m.claim("leaseAudit.unpaidBalance", np.monthsUnpaid * unit.rent, "USD");
+      // One fact per unit, as the report states it, so a screen can mark each apartment the way the report does.
+      for (const u of file.units) m.claim(`leaseAudit.unit.${u.unit}.paying`, u.unit !== np.unit, null);
       return m.done(
         {
           id,

@@ -573,6 +573,8 @@ Added December 23, 2026 at Kal's request (D-025). The 3D neighborhood becomes th
 
 Between steps 1 and 2, at Kal's request (D-026): the screens around the neighborhood were redrawn as one dark interface with fixed color meanings, a "Next step" line, a Deal Desk overview with a stage rail, the offer shown as a letter, and the offering memorandum in the standard structure with illustrative photos, opened as its own document. This covers the documents, stage bar and offer letter parts of steps 2 and 3. What is left in those steps is what happens in the 3D scene.
 
+Also done ahead of the steps (D-027): the building's windows, board and vans show what the player has been told, short "moment" cards mark each step as it lands, and the Portfolio charts cash by month. Still to do from steps 2 to 4: months passing in the scene, a chart of cash against underwriting, and the post-mortem as a replay.
+
 A fifth step, real Salt Lake City streets from open map data with generated buildings on them, needs Kal's separate approval and a recorded license check.
 **Done when:** each step holds at least 30 frames a second in the widest view on Kal's PC (target 60), the whole deal still plays through in the browser test, and no truth data reaches the scene. Cranes, renovations and rival buildings are not drawn until the mechanics behind them exist.
 

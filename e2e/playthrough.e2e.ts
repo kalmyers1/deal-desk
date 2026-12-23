@@ -156,11 +156,14 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   await confirm("End due diligence and go ahead", "Yes: end due diligence and go ahead");
   await advanceUntilBlocked("Next event", 40);
   await confirm("Close the purchase", "Yes: close the purchase");
+  await page.screenshot({ path: join(work, "closed.png"), fullPage: true });
 
   await button("Portfolio").click();
   for (let i = 0; i < 80 && !(await button("Sell the property").isEnabled().catch(() => false)); i++) await button("Next month").click();
   // The scripted player lists at month 34.
   for (let i = 0; i < 80 && !(await page.getByText("Months of operations so far").locator("xpath=following-sibling::td").innerText()).startsWith("34"); i++) await button("Next month").click();
+
+  await page.screenshot({ path: join(work, "portfolio.png"), fullPage: true });
 
   // Autosave: reload the page and the game is where it was.
   const dateBefore = await page.getByTestId("date").innerText();
