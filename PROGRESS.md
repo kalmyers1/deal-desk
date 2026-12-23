@@ -6,6 +6,25 @@
 **Phase 1 (Financial engine): built. Report in `docs/PHASE1_REPORT.md`.**
 **Phase 2 (One complete deal): built, awaiting Kal's play-through.** Kal approved the sourced loan and market figures, the rent growth path and six convention changes on December 22, 2026 (D-024). Phase 3 is not approved. Work has stopped here.
 
+## Phase 2.5 (The neighborhood): step 1 of 4 built, awaiting Kal's review
+
+Kal approved the plan on December 23, 2026 (D-025; SPEC section 18). Work happens on branch `claude/project-thread-wbjzja`, off `phase-2-one-deal`, so the copy on Kal's PC does not change until he approves a step.
+
+| Step | Status |
+|---|---|
+| 1. The neighborhood is the main screen | **Built.** A 3D neighborhood replaces the flat map. The listed building is marked; clicking it, its label or the list opens the Deal Desk. "Full" and "Light" detail settings, a frame counter, three camera positions. The list works when 3D cannot start. |
+| 2. The building shows what you know; steps with more feel; offering memorandum as a broker's package | Not started |
+| 3. Offer to closing | Not started |
+| 4. Hold, sale and ending | Not started |
+
+Checks for step 1: 260 tests pass (`npm run check`), and the browser tests pass (`npm run e2e`): the whole deal still plays through, the scene starts and draws, and the list opens the deal when 3D is blocked.
+
+**Not verified:** the frame rate. The building machine has no graphics card. Kal must read the number on the Neighborhood page on his PC: the floor is 30 a second in the City view, the target 60.
+
+What step 1 does not do, on purpose: the building is a plain shape, because the scene shows only what the player knows and at this stage that is a name. The streets are generated, not Salt Lake City's. Nothing rises or is renovated, because the one-deal game does not model that.
+
+For step 2, the scene needs each apartment's status as the player knows it. That is a new view and must come through `buildPropertyView` and be added to `tests/truthBoundary.test.ts`.
+
 ## Phase 2 acceptance (SPEC section 21)
 
 | Done when | Result |
@@ -24,7 +43,7 @@ Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the 
 
 ### What is weak or unverified in Phase 2
 - **Figures marked `assumed` are still unapproved**: operating costs per unit, closing and selling costs, and every report cost and lead time. The loan terms are approved for play but come from national broker sites, not a local bank.
-- **The map is tested only against a stand-in for the tile service.** The build machine cannot reach the real one. Kal found the map blank on December 22, 2026: MapLibre could not find its web worker under Vite, in both `npm run dev` and the production build. Fixed by handing it the worker's address; `e2e/map.e2e.ts` now fails if the worker does not load. Whether the real tiles draw on Kal's PC is still to be confirmed.
+- **The flat map was replaced by the 3D neighborhood in Phase 2.5**, which uses no outside map service.
 - **Excel import is not tested on files saved by Excel, Google Sheets or Numbers.** Only LibreOffice and the library's own files.
 - **The market after purchase is a stand-in**, so the "market" step of the post-mortem is driven by a simple yearly random path, and luck can be large against a small deal.
 - **One deal has one right answer.** After one play-through the traps are known. Replay value arrives with the generator in Phase 3.

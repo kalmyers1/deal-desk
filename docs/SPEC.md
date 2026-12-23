@@ -59,7 +59,7 @@ Design so a new city is a new data folder and a new asset type is a new module. 
 ## 3. Technical approach
 
 - **TypeScript in strict mode, React, Vite.** Runs in the browser from one local command. No backend.
-- **Map:** MapLibre GL with a free tile source that needs no API key. If tiles fail to load, the deal list must still work.
+- **Neighborhood:** a 3D model of the city drawn with three.js, which replaced the flat MapLibre map in Phase 2.5 (D-025). Streets and buildings are generated scenery until real street data is approved. If 3D cannot start, the deal list must still work. The scene never calculates: it draws what the game's view of the player's knowledge gives it.
 - **Storage:** IndexedDB, with save export and import as a file. Version the save format and write migrations.
 - **Excel:** a library that reads and writes `.xlsx` in the browser.
 - **Tests:** Vitest for the engine and simulation, Playwright for a few complete play-throughs.
@@ -186,8 +186,9 @@ Nothing is free and complete. Every fact has a **source, date, cost and reliabil
 
 ## 8. Finding deals
 
-### Map
-- Pins for listed deals, owned assets, comps and development sites, with filters for asset type, price, size and submarket
+### Neighborhood (the map)
+- A 3D neighborhood the player can fly around. A deal's building shows only what the player has learned about it, and scenery is never mistaken for information.
+- Markers for listed deals, owned assets, comps and development sites, with filters for asset type, price, size and submarket
 - Overlays: zoning, vacancy, rent, supply pipeline, transit, flood and seismic hazard. Overlays show only data the player has.
 - A pin opens a one-page teaser. The full package requires a signed confidentiality agreement.
 
@@ -563,6 +564,16 @@ Everything in section 17, including lease cash flows for all four asset types. N
 One handcrafted small multifamily deal, from teaser to post-mortem. Map with one pin, documents, Excel export and import, offer, due diligence, one bank loan, closing, simple monthly operations, sale, post-mortem. Include two traps.
 **Done when:** the player can finish it with the Excel route, both traps are discoverable, and the ledger reconciles. **This is the most important checkpoint. Ask whether it is interesting before building more.**
 
+### Phase 2.5: The neighborhood
+Added December 23, 2026 at Kal's request (D-025). The 3D neighborhood becomes the main screen of the one-deal game. No change to the finance. Four steps, with a stop for Kal's review after each:
+1. The neighborhood is the main screen. The listed building is marked and opens the Deal Desk. The deal list works when 3D cannot start. A frame counter and a detail setting are built in.
+2. The building shows what the player knows. A bar shows where the deal stands and a calendar counts down to the next deadline. The steps before an offer change the building. Documents look like paper, and the offering memorandum is laid out like a broker's package.
+3. Offer to closing: the offer as a letter with what it commits, the seller's reply, deadlines on the calendar, findings marked on the building.
+4. Hold, sale and ending: months pass in the scene, monthly statements drive the building and a chart of cash against underwriting, and the post-mortem is a replay.
+
+A fifth step, real Salt Lake City streets from open map data with generated buildings on them, needs Kal's separate approval and a recorded license check.
+**Done when:** each step holds at least 30 frames a second in the widest view on Kal's PC (target 60), the whole deal still plays through in the browser test, and no truth data reaches the scene. Cranes, renovations and rival buildings are not drawn until the mechanics behind them exist.
+
 ### Phase 3: Living multifamily market
 Property generator, market model, research system, brokers, rivals, several lenders, deadlines and attention, the locked record, investment committee, and the passed-deal tracker.
 **Done when:** the deal mix and market checks pass, and no truth data reaches the UI.
@@ -623,8 +634,8 @@ Every term links to a plain definition, the formula and an example.
 
 ## 20. Interface
 
-- It should feel like a well-made professional desk: dense, calm and readable. No coins, confetti or cartoon buildings.
-- Main areas: Map, Deal Desk, Portfolio, Capital, Research, Inbox, Journal.
+- It should feel like a well-made professional desk with a model city on it: readable first, with motion that means something. No coins or confetti. A model city is allowed (D-025) on two conditions: every mark on a deal's building is a fact the player holds, and scenery is never mistaken for information.
+- Main areas: Neighborhood, Deal Desk, Portfolio, Capital, Research, Inbox, Journal.
 - Always visible: date, available cash, committed cash, monthly burn, months of cash remaining, next deadline and attention remaining.
 - Numbers are right-aligned with units and consistent decimals. Assumed, reported and verified figures look different.
 - Before any irreversible action, show what is being committed and what can be lost.
@@ -647,6 +658,7 @@ Brokers, lenders, investors, sellers, tenants, city staff and rivals have names,
 7. Invented facts presented as real Salt Lake City data
 8. Rewriting old saves or locked underwriting
 9. Declaring a phase finished without running its checks
+10. A scene that shows something the player has not learned, or scenery that looks like information
 
 ---
 

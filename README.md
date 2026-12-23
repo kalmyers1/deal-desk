@@ -25,7 +25,7 @@ Then open the address it prints (usually http://localhost:5173).
 
 To stop, close the black window. To play again later, repeat steps 4, 6 and 7. Your game is saved in the browser.
 
-Play: start a new game, open the deal from the Map, and work through the Deal Desk tabs. Time moves only when you press Next day, Next event or Next month. The game expects you to build your own model in Excel: export the workbook under Underwriting, fill in its Submission sheet, and import it.
+Play: start a new game, open the deal from the Neighborhood (click the marked building, or use the list under it), and work through the Deal Desk tabs. Time moves only when you press Next day, Next event or Next month. The game expects you to build your own model in Excel: export the workbook under Underwriting, fill in its Submission sheet, and import it.
 
 ## Check it
 
