@@ -103,6 +103,17 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   await button("Documents (6)").click().catch(() => undefined);
   await page.screenshot({ path: join(work, "documents.png"), fullPage: true });
 
+  // The offering memorandum opens as its own document, with its pictures, and closes again.
+  await page.getByRole("button", { name: /^Documents \(/ }).click();
+  await page.locator(".doc-list button", { hasText: "offering memorandum" }).click();
+  await button("Open the offering memorandum").click();
+  const memorandum = page.getByRole("dialog");
+  await expect.poll(() => memorandum.getByRole("heading", { name: "7. Year 1 pro forma" }).count()).toBe(1);
+  await memorandum.getByRole("heading", { name: "Photographs" }).scrollIntoViewIfNeeded();
+  await expect.poll(() => memorandum.locator(".om-photos img").evaluateAll((images) => images.filter((image) => (image as HTMLImageElement).naturalWidth > 0).length)).toBe(4);
+  await button("Close the memorandum").click();
+  expect(await page.getByRole("dialog").count()).toBe(0);
+
   // Excel route: download, fill outside the game, re-save with LibreOffice, import.
   await button("Underwriting").click();
   const [download] = await Promise.all([page.waitForEvent("download"), button("Export workbook (.xlsx)").click()]);

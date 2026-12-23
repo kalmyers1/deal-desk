@@ -133,22 +133,100 @@ export function buildDocument(truth: DealTruth, id: DocumentId, asOf: CalendarDa
         from: broker,
         kind: "offering-memorandum",
         sections: [
-          section("1. Summary", [
-            `${file.name} is offered for sale by ${file.sellerName}. ${file.seller.reasonForSelling}`,
-            `Asking price ${money(truth.askingPrice)}. ${n} units, ${file.buildingSf.toLocaleString("en-US")} rentable square feet on a ${file.landSf.toLocaleString("en-US")} square foot lot. Built ${file.yearBuilt}.`,
-            "A proven, fully occupied asset in one of the city's fastest-changing neighborhoods, with rents below market and immediate upside for a hands-on owner.",
-          ]),
-          section("2. The property", [
-            "Two-story brick building with exterior stair access and seven surface parking stalls. Each unit has its own electric meter; the owner pays water, sewer, trash, gas for central hot water, and common-area electricity.",
-            "The roof has been serviced regularly by the owner. Windows were replaced in 2015. Coin laundry in the basement is owned by the property.",
-            "The building has been managed by a local third-party manager since 2019.",
-          ]),
-          section("3. Rents", [
-            `In-place rents average ${money(truth.inPlaceRentMonthly / n)} a month. Our survey of nearby buildings supports ${money(figureValue("slc.small-mf.rent-1br"))} for the one-bedroom units and ${money(figureValue("slc.small-mf.rent-2br"))} for the two-bedroom units.`,
-            "The building has historically stayed full, with little time lost between tenants.",
+          section("Confidentiality and disclaimer", [
+            `This offering memorandum was prepared by ${broker} for ${file.sellerName} and is given to you under the confidentiality agreement you signed. Do not pass it on.`,
+            "The information comes from the owner and from sources we believe are reliable, but we have not verified it and make no promise that it is accurate or complete. Projections are our opinions and estimates. Buyers must do their own inspection and analysis.",
+            "Do not disturb the tenants or the manager. All tours are arranged through the listing broker.",
           ]),
           section(
-            "4. Year 1 pro forma",
+            "1. Executive summary",
+            [
+              `${file.name} is offered for sale by ${file.sellerName}. ${file.seller.reasonForSelling}`,
+              `Asking price ${money(truth.askingPrice)}. ${n} units, ${file.buildingSf.toLocaleString("en-US")} rentable square feet on a ${file.landSf.toLocaleString("en-US")} square foot lot. Built ${file.yearBuilt}.`,
+              "A proven, fully occupied asset in one of the city's fastest-changing neighborhoods, with rents below market and immediate upside for a hands-on owner.",
+            ],
+            {
+              caption: "Offering summary",
+              columns: ["Item", "Detail"],
+              rows: [
+                ["Asking price", money(truth.askingPrice)],
+                ["Price per unit", money(truth.askingPrice / n)],
+                ["Price per rentable square foot", money(truth.askingPrice / file.buildingSf)],
+                ["Units", `${n} (${ones} one-bedroom, ${twos} two-bedroom)`],
+                ["Rentable area", `${file.buildingSf.toLocaleString("en-US")} SF`],
+                ["Lot", `${file.landSf.toLocaleString("en-US")} SF`],
+                ["Year built", String(file.yearBuilt)],
+                ["Occupancy per the rent roll", `${n} of ${n} units`],
+                ["Year 1 pro forma NOI (broker's estimate)", money(pf.noi)],
+                ["Pro forma cap rate at asking price", pct(pf.noi / truth.askingPrice, 2)],
+              ],
+            },
+          ),
+          section("2. Investment highlights", [
+            "Fully occupied today. The building has historically stayed full, with little time lost between tenants.",
+            `Rents below market. In-place rents average ${money(truth.inPlaceRentMonthly / n)} a month, below what our survey of nearby buildings supports.`,
+            "Solid brick construction, with windows replaced in 2015 and a roof the owner has serviced regularly.",
+            "Tenants pay their own electricity. Each unit has its own meter.",
+            "Extra income from an owned coin laundry.",
+            "A size and price that a hands-on private owner can manage and finance with a local bank.",
+          ]),
+          section(
+            "3. Property description",
+            [
+              "Two-story brick building with exterior stair access and seven surface parking stalls. Each unit has its own electric meter; the owner pays water, sewer, trash, gas for central hot water, and common-area electricity.",
+              "The roof has been serviced regularly by the owner. Windows were replaced in 2015. Coin laundry in the basement is owned by the property.",
+              "The building has been managed by a local third-party manager since 2019.",
+            ],
+            {
+              caption: "Property details",
+              columns: ["Item", "Detail"],
+              rows: [
+                ["Address", file.addressLine],
+                ["Year built", String(file.yearBuilt)],
+                ["Building", "Two stories, brick, exterior stairs"],
+                ["Units", `${ones} one-bedroom, ${twos} two-bedroom`],
+                ["Rentable area", `${file.buildingSf.toLocaleString("en-US")} SF`],
+                ["Lot", `${file.landSf.toLocaleString("en-US")} SF`],
+                ["Parking", "Seven surface stalls"],
+                ["Laundry", "Coin laundry in the basement, owned by the property"],
+                ["Paid by tenants", "Electricity in the unit"],
+                ["Paid by the owner", "Water, sewer, trash, gas for central hot water, common-area electricity"],
+                ["Windows", "Replaced in 2015"],
+                ["Management", "Local third-party manager since 2019"],
+              ],
+            },
+          ),
+          section("4. Location", [
+            "The property is in the Ballpark neighborhood, just south of downtown Salt Lake City. Light rail, bus lines and the freeway are close by, and downtown jobs are a short ride away.",
+            "Ballpark is one of the city's fastest-changing neighborhoods. New apartment buildings have been going up alongside older houses and small apartment buildings like this one.",
+            "Renters here are a mix of downtown workers, students and long-time residents who want to stay close to the center of the city.",
+          ]),
+          section(
+            "5. Unit mix and rents",
+            [
+              `In-place rents average ${money(truth.inPlaceRentMonthly / n)} a month. Our survey of nearby buildings supports ${money(figureValue("slc.small-mf.rent-1br"))} for the one-bedroom units and ${money(figureValue("slc.small-mf.rent-2br"))} for the two-bedroom units.`,
+              "The building has historically stayed full, with little time lost between tenants.",
+            ],
+            {
+              caption: "Unit mix",
+              columns: ["Type", "Units", "Average SF", "Average rent in place / month", "Broker's market rent / month"],
+              rows: (["1BR", "2BR"] as const).map((type) => {
+                const units = file.units.filter((u) => u.type === type);
+                const count = Math.max(1, units.length);
+                return [type === "1BR" ? "One-bedroom" : "Two-bedroom", units.length, Math.round(sum(units.map((u) => u.sf)) / count), Math.round(sum(units.map((u) => u.rent)) / count), figureValue(type === "1BR" ? "slc.small-mf.rent-1br" : "slc.small-mf.rent-2br")];
+              }),
+            },
+          ),
+          section("6. Rent roll", ["From the manager's rent roll, which is sent with this memorandum. Tenant names are left out here. \"MTM\" means month to month."], {
+            caption: "Rent roll summary",
+            columns: ["Unit", "Type", "SF", "Lease ends", "Rent / month", "Status"],
+            rows: [
+              ...file.units.map((u) => [u.unit, u.type, u.sf, u.leaseEnd ?? "MTM", u.rent, "Occupied"]),
+              ["Total", `${n} units`, sum(file.units.map((u) => u.sf)), null, truth.inPlaceRentMonthly, `${n} of ${n} occupied`],
+            ],
+          }),
+          section(
+            "7. Year 1 pro forma",
             [
               "The pro forma below shows the first year of new ownership with every unit at market rent.",
               "Taxes are shown per the current bill. Other expenses follow the owner's trailing 12 months.",
@@ -172,7 +250,7 @@ export function buildDocument(truth: DealTruth, id: DocumentId, asOf: CalendarDa
               ],
             },
           ),
-          section("5. Offer process", [
+          section("8. Offer process", [
             "Offers are reviewed as received. State your price, earnest money, due diligence period, financing terms and closing date. The seller weighs certainty and speed as well as price.",
             "The property is sold as-is. Buyers should rely on their own inspections.",
           ]),
@@ -487,7 +565,7 @@ export function trapRecords(truth: DealTruth, taxYearOne: number): TrapRecord[] 
       kind: "trap",
       clues: [
         { documentId: "tax-bill", page: "2026 tax notice", what: `The assessor's value was ${money(truth.currentAssessedValue)}, well below the asking price of ${money(truth.askingPrice)}.` },
-        { documentId: "offering-memorandum", page: "4. Year 1 pro forma", what: "The broker showed taxes \"per the current bill\"." },
+        { documentId: "offering-memorandum", page: "7. Year 1 pro forma", what: "The broker showed taxes \"per the current bill\"." },
       ],
       confirmedBy: "assessor-call",
       effect: `Tax rose from ${money(truth.currentTaxBill)} to ${money(taxYearOne)} in the first year of ownership as the assessment caught up with market value.`,
