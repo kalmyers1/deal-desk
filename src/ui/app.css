@@ -413,3 +413,9 @@ caption {
     grid-template-columns: 1fr;
   }
 }
+
+.steps {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-weight: 400;
+}

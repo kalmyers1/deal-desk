@@ -804,4 +804,20 @@ describe("selling", () => {
     ).postMortem!;
     expect(pm.clues[0]!.status).toMatch(/^Overstated/);
   });
+
+  it("the screen is told, step by step, why an offer cannot be made yet", () => {
+    let s = newSession("steps");
+    const next = () => view(s).readyToOffer.steps.find((x) => !x.done)?.label;
+    expect(view(s).readyToOffer.ready).toBe(false);
+    expect(next()).toMatch(/confidentiality/);
+    s = act(s, { type: "signConfidentiality" });
+    expect(next()).toMatch(/Submit your underwriting/);
+    s = act(s, { type: "submitUnderwriting", route: "excel", submission: withCorrectResults(baseSubmission()) });
+    expect(next()).toMatch(/investment committee/);
+    expect(view(s).readyToOffer.reason).toMatch(/^Not ready to offer yet\. Next: answer every investment committee question/);
+    s = answerCommittee(s);
+    expect(view(s).readyToOffer.ready).toBe(true);
+    expect(view(s).readyToOffer.steps.every((x) => x.done)).toBe(true);
+  });
 });
+

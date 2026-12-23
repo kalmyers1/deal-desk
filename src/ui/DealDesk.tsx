@@ -147,7 +147,19 @@ function OfferForm({ game, view }: { game: GameApi; view: GameView }) {
   };
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value });
   return (
-    <Panel title="Make an offer" note={`${view.readyToOffer.reason} The seller will answer ${view.offerRoundsLeft} more offer${view.offerRoundsLeft === 1 ? "" : "s"}.`}>
+    <Panel title="Make an offer" note={`The seller will answer ${view.offerRoundsLeft} more offer${view.offerRoundsLeft === 1 ? "" : "s"}.`}>
+      <div className={view.readyToOffer.ready ? "notice" : "error"} role="status">
+        <strong>{view.readyToOffer.reason}</strong>
+        <ul className="steps">
+          {view.readyToOffer.steps.map((step) => (
+            <li key={step.label}>
+              {step.done ? "Done" : "NOT DONE"}: {step.label}
+              {step.done ? "" : <span className="detail"> Where: {step.where}</span>}
+            </li>
+          ))}
+        </ul>
+        {view.readyToOffer.ready ? null : <p>The Submit offer button stays grey until every line above says Done.</p>}
+      </div>
       <div className="fields">
         <label>
           Price ($) <input name="price" inputMode="decimal" value={form.price} onChange={set("price")} />
@@ -369,7 +381,11 @@ function LoanPanel({ game, view }: { game: GameApi; view: GameView }) {
               You pay the bank's appraisal fee now and it is not refunded. The bank answers in about three weeks, and may commit to less than you ask. You can apply once.
             </p>
           </ConfirmButton>
-          {!underContract ? <p className="note">The bank takes an application once you are under contract.</p> : null}
+          {!underContract ? (
+            <p className="error" role="status">
+              <strong>The Apply button is grey because you are not under contract yet.</strong> A bank takes an application only once the seller has accepted an offer. Make your offer on the Offer and contract tab first. You can ask for a quote before that, on the Tasks tab, and put the loan amount you plan to ask for in your underwriting.
+            </p>
+          ) : null}
         </>
       )}
     </Panel>
