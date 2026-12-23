@@ -187,6 +187,8 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   expect(await page.getByTestId("cash").innerText()).toBe(usd(scripted.status.cash));
   expect(await page.getByTestId("date").innerText()).toBe(scripted.status.date);
   expect(pageErrors).toEqual([]);
+  // The deal on one line: the chart ends on the same cash as the status bar.
+  expect(await page.locator(".story-ends strong").last().innerText()).toBe(await page.getByTestId("cash").innerText());
   await page.screenshot({ path: join(work, "post-mortem.png"), fullPage: true });
   console.log(`Screenshots and files: ${work}`);
 });
