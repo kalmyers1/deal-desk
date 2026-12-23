@@ -371,7 +371,7 @@ function OfferForm({ game, view }: { game: GameApi; view: GameView }) {
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value });
   return (
     <Panel title="Make an offer" note={`The seller will answer ${view.offerRoundsLeft} more offer${view.offerRoundsLeft === 1 ? "" : "s"}.`}>
-      <div className={view.readyToOffer.ready ? "notice" : "error"} role="status">
+      <div className={view.readyToOffer.ready ? "notice" : "notice todo"} role="status">
         <strong>{view.readyToOffer.reason}</strong>
         <ul className="steps">
           {view.readyToOffer.steps.map((step) => (

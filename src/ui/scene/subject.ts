@@ -46,19 +46,22 @@ const BOARDS: Record<GameView["stage"], Board> = {
   "Out of cash": "none",
 };
 
-export function subjectState(view: GameView): SubjectState {
-  const fact = (subject: string) => view.facts.find((f) => f.subject === subject)?.value;
-  const listed = view.facts.flatMap((f) => /^rentroll\.unit\.(.+)\.rent$/.exec(f.subject)?.[1] ?? []);
+/** One mark per unit, from a set of facts the player holds. Pass fewer facts to see what an earlier day showed. */
+export function unitMarks(facts: GameView["facts"]): UnitMark[] {
+  const fact = (subject: string) => facts.find((f) => f.subject === subject)?.value;
+  const listed = facts.flatMap((f) => /^rentroll\.unit\.(.+)\.rent$/.exec(f.subject)?.[1] ?? []);
   const count = typeof fact("facts.units") === "number" ? (fact("facts.units") as number) : listed.length;
-  const units: UnitMark[] =
-    listed.length > 0
-      ? listed.map((unit) => {
-          const audited = fact(`leaseAudit.unit.${unit}.paying`);
-          return audited === true ? "confirmed" : audited === false ? "unpaid" : "claimed";
-        })
-      : Array.from({ length: count }, () => "unknown");
+  return listed.length > 0
+    ? listed.map((unit) => {
+        const audited = fact(`leaseAudit.unit.${unit}.paying`);
+        return audited === true ? "confirmed" : audited === false ? "unpaid" : "claimed";
+      })
+    : Array.from({ length: count }, () => "unknown" as const);
+}
+
+export function subjectState(view: GameView): SubjectState {
   const working = view.outcome === null && view.owned === null ? view.pending.length : 0;
-  return { units, board: BOARDS[view.stage], visitors: Math.min(4, working) };
+  return { units: unitMarks(view.facts), board: BOARDS[view.stage], visitors: Math.min(4, working) };
 }
 
 /** A legend line for each mark that is on the building now. Words carry the meaning; the scene repeats it. */

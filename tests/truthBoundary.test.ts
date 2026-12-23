@@ -16,6 +16,7 @@ import type { ActorId, PropertyView } from "../src/game/knowledge";
 import type { Claim } from "../src/sim/claims";
 import { makePropertyTruth } from "../src/sim/truth";
 import type { PropertyId, PropertyTruth } from "../src/sim/truth";
+import { storyPoints } from "../src/ui/scene/story";
 import { subjectState } from "../src/ui/scene/subject";
 import { playToClosing, playToContract } from "./helpers/play";
 
@@ -168,5 +169,20 @@ describe("the 3D building shows only what the player has been told", () => {
     const without = subjectState(gameView(playToClosing({ seed: "canary-scene", diligence: false, retrade: false })));
     expect(new Set(without.units)).toEqual(new Set(["claimed"]));
     expect(without.board).toBe("yours");
+  });
+
+  it("the replay shows each past day with only what was known by that day", () => {
+    const now = gameView(playToClosing({ seed: "canary-scene" }));
+    const stops = storyPoints(now);
+    const audit = now.documents.find((d) => d.document.id === "lease-audit")!.receivedOn;
+    expect(stops[0]!.label).toBe("Listed");
+    expect(new Set(stops[0]!.state.units)).toEqual(new Set(["unknown"]));
+    for (const stop of stops) {
+      // No stop before the audit arrived may show what the audit found.
+      if (stop.date < audit) expect(stop.state.units.every((m) => m === "unknown" || m === "claimed")).toBe(true);
+    }
+    // Dates never run backwards, and the last stop's cash is the cash in the status bar.
+    for (let i = 1; i < stops.length; i++) expect(stops[i]!.date >= stops[i - 1]!.date).toBe(true);
+    expect(stops[stops.length - 1]!.cash).toBeCloseTo(now.status.cash, 2);
   });
 });

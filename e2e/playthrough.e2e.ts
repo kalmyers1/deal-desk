@@ -190,5 +190,18 @@ it("a player can finish the deal by the Excel route, and the money matches the s
   // The deal on one line: the chart ends on the same cash as the status bar.
   expect(await page.locator(".story-ends strong").last().innerText()).toBe(await page.getByTestId("cash").innerText());
   await page.screenshot({ path: join(work, "post-mortem.png"), fullPage: true });
+  // The replay on the map: step back to the listing, see it labeled, and come back to the end.
+  await page.getByRole("navigation").getByRole("button", { name: "Neighborhood" }).click();
+  const replay = page.getByRole("slider", { name: /Step through the deal/ });
+  await replay.waitFor({ timeout: 30000 });
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Sold");
+  await replay.fill("0");
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Listed");
+  await replay.fill("12");
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(work, "replay.png"), fullPage: true });
+  await page.getByRole("button", { name: "Back to today" }).click();
+  expect(await page.getByTestId("replay-label").innerText()).toBe("Sold");
+  expect(pageErrors).toEqual([]);
   console.log(`Screenshots and files: ${work}`);
 });

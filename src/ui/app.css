@@ -1371,6 +1371,50 @@ caption {
   border-radius: var(--radius);
 }
 
+/* A list of things still to do is the player's move, not a risk: amber, not red. */
+.notice.todo {
+  border-color: var(--move);
+  border-left: 4px solid var(--move);
+}
+
+/* Replay of the deal on the map */
+.replay {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cash);
+  border-radius: var(--radius);
+}
+.replay[data-looking="true"] {
+  border-left-color: var(--move);
+}
+.replay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+.replay-head > strong {
+  font-size: 17px;
+}
+.replay-buttons {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.replay input[type="range"] {
+  width: 100%;
+  margin: 10px 0 4px;
+  accent-color: var(--move);
+}
+.replay-detail {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 /* Portfolio chart */
 .chart {
   margin: 0 0 14px;

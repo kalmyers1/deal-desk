@@ -14,6 +14,7 @@ import type { GameView } from "../game";
 import { usd } from "./format";
 import { buildLayout } from "./scene/layout";
 import type { Quality, SceneHandle, ViewName } from "./scene/scene";
+import { storyPoints } from "./scene/story";
 import { subjectLegend, subjectState } from "./scene/subject";
 import type { SubjectState } from "./scene/subject";
 
@@ -47,10 +48,20 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
   const [speed, setSpeed] = useState<number | null>(null);
   const [switched, setSwitched] = useState(false);
   const slowReadings = useRef(0);
+  /** True once the player picks Full by hand: their choice then stands, however slow the scene runs. */
+  const choseFull = useRef(false);
   const qualityNow = useRef<Quality>(savedQuality());
   const { name } = view.listing;
   // What the building may show, as text. It changes only when the player learns something or the deal moves.
-  const subjectKey = JSON.stringify(subjectState(view));
+  // The replay: null means today. Any other number is a stop on the way here.
+  const story = storyPoints(view);
+  const [at, setAt] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const lastStop = story.length - 1;
+  const stopIndex = at === null || at > lastStop ? lastStop : at;
+  const stopShown = story[stopIndex]!;
+  const looking = at !== null && stopIndex < lastStop;
+  const subjectKey = JSON.stringify(looking ? stopShown.state : subjectState(view));
   const subject = useRef(subjectKey);
   const legend = subjectLegend(JSON.parse(subjectKey) as SubjectState);
 
@@ -58,6 +69,21 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
     subject.current = subjectKey;
     handle.current?.setSubject(JSON.parse(subjectKey) as SubjectState);
   }, [subjectKey]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setAt((now) => {
+        const next = (now ?? 0) + 1;
+        if (next >= lastStop) {
+          setPlaying(false);
+          return null;
+        }
+        return next;
+      });
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, [playing, lastStop]);
 
   useEffect(() => {
     open.current = onOpen;
@@ -83,8 +109,13 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
             if (cancelled || frames === null) return;
             setSpeed(frames);
             // Three slow readings in a row on Full: drop to Light without being asked. The choice is not saved, so Full is tried again next time.
+            // A hidden window draws slowly whatever the PC can do, so those readings do not count.
+            if (document.hidden) {
+              slowReadings.current = 0;
+              return;
+            }
             slowReadings.current = frames < SPEED_FLOOR ? slowReadings.current + 1 : 0;
-            if (slowReadings.current >= 3 && qualityNow.current === "full") {
+            if (slowReadings.current >= 3 && qualityNow.current === "full" && !choseFull.current) {
               slowReadings.current = 0;
               qualityNow.current = "light";
               handle.current?.setQuality("light");
@@ -111,6 +142,7 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
   const chooseQuality = (next: Quality) => {
     setQuality(next);
     qualityNow.current = next;
+    choseFull.current = next === "full";
     slowReadings.current = 0;
     setSwitched(false);
     setSpeed(null);
@@ -128,7 +160,7 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
         <div className="scene" data-state={status}>
           <canvas ref={canvas} aria-label={`3D model of a generated neighborhood. ${name} is marked in it.`} />
           <button ref={label} type="button" className="scene-tag" hidden={status !== "ready"} onClick={onOpen}>
-            <strong>{name}</strong>: {view.stage}
+            <strong>{name}</strong>: {looking ? stopShown.label : view.stage}
             <span className="detail">Open the deal</span>
           </button>
           {status === "ready" ? (
@@ -153,6 +185,64 @@ export function NeighborhoodPage({ view, onOpen }: { view: GameView; onOpen: () 
             </div>
           ) : null}
         </div>
+        {status === "ready" && story.length > 2 ? (
+          <div className="replay" data-looking={looking}>
+            <div className="replay-head">
+              <span className="eyebrow">{looking ? "Looking back" : "The deal so far"}</span>
+              <strong data-testid="replay-label">{stopShown.label}</strong>
+              <span>{stopShown.date}</span>
+              <span>
+                Cash <strong>{usd(stopShown.cash)}</strong>
+              </span>
+              <span className="replay-buttons">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAt(0);
+                    setPlaying(true);
+                  }}
+                  disabled={playing}
+                >
+                  Replay from the start
+                </button>
+                {playing ? (
+                  <button type="button" onClick={() => setPlaying(false)}>
+                    Pause
+                  </button>
+                ) : null}
+                {looking ? (
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => {
+                      setPlaying(false);
+                      setAt(null);
+                    }}
+                  >
+                    Back to today
+                  </button>
+                ) : null}
+              </span>
+            </div>
+            <input
+              type="range"
+              name="replay"
+              aria-label="Step through the deal, from the listing to today"
+              aria-valuetext={`${stopShown.label}, ${stopShown.date}`}
+              min={0}
+              max={lastStop}
+              step={1}
+              value={stopIndex}
+              onChange={(e) => {
+                setPlaying(false);
+                setAt(Number(e.target.value) >= lastStop ? null : Number(e.target.value));
+              }}
+            />
+            <p className="replay-detail">
+              {stopShown.detail} {looking ? "The building shows what you had been told by that day. Nothing in the game changes while you look back." : ""}
+            </p>
+          </div>
+        ) : null}
         <p className="note" role="status">
           {status === "loading"
             ? "Loading the neighborhood."
