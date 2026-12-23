@@ -24,7 +24,7 @@ Full table in `docs/PHASE2_BALANCE.md`, rewritten on every test run. Buying the 
 
 ### What is weak or unverified in Phase 2
 - **Figures marked `assumed` are still unapproved**: operating costs per unit, closing and selling costs, and every report cost and lead time. The loan terms are approved for play but come from national broker sites, not a local bank.
-- **The map tiles could not be tested.** The build machine cannot reach the tile service. The page falls back to the list, and that fallback is tested.
+- **The map is tested only against a stand-in for the tile service.** The build machine cannot reach the real one. Kal found the map blank on December 22, 2026: MapLibre could not find its web worker under Vite, in both `npm run dev` and the production build. Fixed by handing it the worker's address; `e2e/map.e2e.ts` now fails if the worker does not load. Whether the real tiles draw on Kal's PC is still to be confirmed.
 - **Excel import is not tested on files saved by Excel, Google Sheets or Numbers.** Only LibreOffice and the library's own files.
 - **The market after purchase is a stand-in**, so the "market" step of the post-mortem is driven by a simple yearly random path, and luck can be large against a small deal.
 - **One deal has one right answer.** After one play-through the traps are known. Replay value arrives with the generator in Phase 3.
